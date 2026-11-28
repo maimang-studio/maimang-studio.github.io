@@ -690,6 +690,8 @@ body::before{
 .portfolio-return{text-decoration:none}
 #record-query{margin:14px 0;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;color:var(--ink)}
 .record-hit{display:grid;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;margin:6px 0;font:inherit;cursor:pointer}.record-hit span{font-size:12px;color:var(--ink2)}.record-hit:hover{background:var(--peach-soft)}
+.portfolio-summary{max-width:1500px;margin:0 auto;padding:0 34px 32px 272px}.portfolio-summary p{margin-top:10px;font-size:15px;line-height:1.85;color:var(--ink2)}
+@media(max-width:820px){.portfolio-summary{padding:0 16px 24px 90px}}
 </style>
 </head>
 <body>
@@ -1156,6 +1158,12 @@ body::before{
       <div id="record-results" aria-live="polite"></div></div></section>
   </main>
 </div>
+
+<section class="portfolio-summary" aria-labelledby="portfolio-summary-title"><div class="card">
+<h2 id="portfolio-summary-title">个人效率工作台 · 项目亮点</h2>
+<p>围绕「下一步做什么」，把目标拆成有日期和时间的节点，完成即更新进度。把效率方法做成引导模板，串起每日行动、周月目标、复盘与习惯养成。</p>
+<p>我将张萌《人生效率手册》中的七个人物法、1000 天硬本领、单点突破与六步复盘整理为 AI 技能包，再设计成可填写、可执行的页面。这也是我每天使用并持续迭代的个人工作台。</p>
+</div></section>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)App.closeModal()"><div class="modal" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
