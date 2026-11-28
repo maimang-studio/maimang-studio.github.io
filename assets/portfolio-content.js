@@ -39,8 +39,8 @@
     }
     const body = element('div', 'cardbody');
     const meta = element('div', 'meta');
-    meta.append(element('span','',groups[Number(type.group)]),
-      element('span', 'status' + (type.status === '已有案例' ? ' ready' : ''), type.status));
+    meta.append(element('span','',groups[Number(type.group)]));
+    if (opensWorkbench) meta.append(element('span','reach','覆盖 200+ 位同事使用与培训'));
     body.append(meta, element('h3','',project.title), element('p','',project.summary));
     link.append(art, body, element('span','detailhint',opensWorkbench ? '打开交互演示' : '查看案例'));
     return link;
@@ -68,7 +68,7 @@
     }
     const id = location.pathname.split('/').pop().replace(/\.html$/, '');
     const index = projects.findIndex(p => p.id === id);
-    if (document.querySelector('.casehead') && index >= 0) {
+    if (index >= 0 && location.pathname === new URL(caseUrl(id)).pathname && document.querySelector('.casehead')) {
       const p = projects[index];
       replaceText('.casehead h1',p.title);
       replaceText('.casehead > p',p.intro || p.summary);

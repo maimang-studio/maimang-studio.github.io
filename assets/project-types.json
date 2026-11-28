@@ -1,12 +1,10 @@
 {
   "installer": {
     "group": "0",
-    "status": "已有案例",
     "icon": "▦"
   },
   "cup-rack": {
     "group": "3",
-    "status": "已有案例",
     "icon": "▦"
   }
 }

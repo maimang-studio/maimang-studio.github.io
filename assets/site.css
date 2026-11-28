@@ -28,3 +28,22 @@
 .manage-link { display:block;text-align:center;font-size:.82rem;color:#526358;text-decoration:underline;padding:0 0 12px; }
 .draft-banner { display:flex;justify-content:center;gap:1.5em;flex-wrap:wrap;padding:8px 14px;color:#45361c;background:#fff0cb;font-size:.9rem; }
 .draft-banner a { text-decoration:underline; }
+.herofigure {background:#fff}
+.herofigure img {object-fit:contain;object-position:center;background:white}
+.herofigure .caption {position:static;background:#204535;color:white;padding:12px 20px}
+.cardart>img[src*="magnetic-lid"],.cardart>img.cover-photo {object-fit:contain;background:white}
+.practice h4 {font-size:1rem;margin:0 0 .25rem}
+.practice p+h4 {margin-top:1em}
+.case-results {padding:24px 0;border-top:1px solid #cbd5c8}
+.case-results p,.guide p,.guide li {line-height:1.85}
+.guide .sections {max-width:52rem}
+.guide li {margin:.4em 0}
+.casegrid aside nav {flex-wrap:wrap}
+@media print {
+  @page {size:A4;margin:17mm}
+  body:has(.guide) header,body:has(.guide) footer,.guide .crumb,.guide .actions,.guide>.textlink,.guide .eyebrow {display:none}
+  .guide,.guide .sections,.guide .casehead {width:100%;max-width:none;padding:0;margin:0}
+  .guide h1 {font-size:24pt}.guide h2 {font-size:15pt;break-after:avoid}
+  .guide .sections section {padding:8pt 0}.guide p,.guide li {font-size:10pt;line-height:1.55}
+  .guide li {break-inside:avoid}.guide .sections section:nth-child(3){break-before:page}
+}
