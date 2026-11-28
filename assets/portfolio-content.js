@@ -42,7 +42,7 @@
     meta.append(element('span','',groups[Number(type.group)]));
     if (project.id === 'installer') meta.append(element('span','reach','覆盖 200+ 位同事使用与培训'));
     body.append(meta, element('h3','',project.title), element('p','',project.summary));
-    link.append(art, body, element('span','detailhint',opensWorkbench ? '打开交互演示' : '查看案例'));
+    link.append(art, body, element('span','detailhint',opensWorkbench ? '打开交互演示' : '查看设计图'));
     return link;
   }
   function render(data, types) {

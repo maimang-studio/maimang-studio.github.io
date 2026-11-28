@@ -1,8 +1,1169 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="author" content="麦芒"><title>个人效率工作台 · 麦芒的产品手记</title>
-<link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/life-assistant.css"><script defer src="../assets/life-assistant.js"></script></head>
-<body><nav class="breadcrumbs"><a href="../portfolio/index.html">← 返回作品集</a><a href="../projects/life-assistant.html">查看设计思路</a></nav>
-<main><header><div><div class="brandline"><span class="sun" aria-hidden="true">☀</span> 麦芒 · 个人生活助手</div><h1>个人效率工作台</h1><p>目标拆到下一步，今天就能行动。</p></div><aside>公开交互演示<br><small>示例记录仅保存在当前标签页</small></aside></header>
-<section class="search"><label for="query">查询工作台</label><input id="query" type="search" placeholder="搜索目标、任务、节点、日期或记录"><button id="clear-query" type="button" hidden>清除</button></section>
-<div id="results" hidden></div><div id="workspace"><nav id="tabs" aria-label="工作台栏目"></nav><section id="panel"></section></div><p id="notice" role="status"></p><noscript>请开启 JavaScript 以查询和操作示例工作台。</noscript></main></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麦芒 · 个人效率工作台</title>
+<style>
+:root{
+  --bg:#F6FBFF; --bg2:#E9F3FD; --card:#FFFFFF;
+  --ink:#1E3956; --ink2:#4E6B88; --ink3:#8CA3BA;
+  --peach:#2E7CF6; --peach2:#5AA0FA; --peach-soft:#E7F2FF;
+  --mint:#10BF9F; --mint2:#3FD9BC; --mint-soft:#DEFAF3;
+  --lilac:#8B7CF6; --lilac-soft:#EFECFF;
+  --butter:#FFB020; --butter-soft:#FFF3DC;
+  --sky:#22A6EA; --sky-soft:#E0F4FE;
+  --rose:#FF5E7A; --rose-soft:#FFE9EE;
+  --gold:#E3A225; --gold-soft:#FFF6E0;
+  --line:#E2EEFA; --shadow:0 8px 26px rgba(46,110,190,.10);
+  --shadow2:0 14px 40px rgba(46,110,190,.18);
+  --r:22px; --r2:15px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(440px 320px at 6% 2%, #E4F4FF 0%, transparent 62%),
+    radial-gradient(380px 300px at 94% 6%, #FFF1DE 0%, transparent 60%),
+    radial-gradient(460px 360px at 88% 94%, #E2FBF2 0%, transparent 62%),
+    radial-gradient(360px 320px at 10% 92%, #F1ECFF 0%, transparent 60%);
+}
+.app{display:flex;min-height:100vh;max-width:1500px;margin:0 auto}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:238px;flex-shrink:0;padding:24px 16px 20px;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+  background:rgba(255,255,255,.62);backdrop-filter:blur(10px);
+  border-right:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 20px}
+.brand-logo{
+  width:42px;height:42px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--peach),var(--sky));
+  display:grid;place-items:center;font-size:22px;
+  box-shadow:0 4px 12px rgba(47,111,237,.35);
+}
+.brand-name{font-size:18px;font-weight:800;letter-spacing:.5px}
+.brand-sub{font-size:11px;color:var(--ink3);margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:3px;flex:1;overflow-y:auto}
+.nav-label{font-size:10.5px;color:var(--ink3);padding:12px 12px 5px;letter-spacing:1px;font-weight:700}
+.nav-item{
+  position:relative;display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:12px;
+  cursor:pointer;color:var(--ink2);font-size:13.5px;font-weight:600;
+  transition:.18s;border:1px solid transparent;
+}
+.nav-item:hover{background:#fff;color:var(--ink);transform:translateX(2px)}
+.nav-item.active{background:linear-gradient(135deg,#E8F4FF,#F6FBFF);color:#1B4E7E;box-shadow:0 4px 14px rgba(46,120,200,.12);border-color:#CFE6FA;font-weight:700}
+.nav-item.active::before{content:"";position:absolute;left:-1px;top:50%;transform:translateY(-50%);width:3px;height:16px;border-radius:3px;background:linear-gradient(#3C8DF8,#22B8D6)}
+.nav-item.active .nav-ico{transform:scale(1.08)}
+.nav-ico{font-size:17px;width:23px;text-align:center;transition:.18s}
+.nav-badge{margin-left:auto;background:var(--peach);color:#fff;font-size:10px;padding:1px 7px;border-radius:9px;font-weight:700;min-width:20px;text-align:center}
+.nav-sep{height:1px;background:var(--line);margin:8px 10px}
+.side-foot{margin-top:auto;padding:13px;border-radius:15px;background:var(--peach-soft);font-size:12px;color:#2A5FA8;line-height:1.5}
+.side-foot b{display:block;font-size:13px;margin-bottom:3px}
+
+/* ---------- Main ---------- */
+.main{flex:1;min-width:0;padding:26px 34px 60px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px;flex-wrap:wrap}
+.greeting h1{font-size:25px;font-weight:800;letter-spacing:.5px}
+.greeting .date{color:var(--ink2);font-size:13px;margin-top:3px}
+.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.chip-btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 14px;font-size:13px;cursor:pointer;color:var(--ink2);font-weight:600;transition:.18s;box-shadow:0 2px 8px rgba(40,70,110,.06)}
+.chip-btn:hover{color:var(--ink);border-color:var(--peach2);transform:translateY(-1px)}
+.chip-btn.primary{background:linear-gradient(135deg,#3C8DF8,#22B8D6);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(46,140,230,.32)}
+.chip-btn.primary:hover{color:#fff;filter:brightness(1.05);transform:translateY(-1px)}
+
+.view{display:none;animation:fade .35s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:1080px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}.sidebar{width:74px;padding:20px 10px}.brand-name,.brand-sub,.nav-label,.nav-item span:not(.nav-ico),.nav-badge,.side-foot{display:none}.nav-item{justify-content:center}.main{padding:20px 16px 50px}}
+
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);border:1px solid #E6F1FC}
+.card h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.card h2 .h-ico{font-size:19px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.card-head h2{margin:0}
+.card .sub{font-size:12px;color:var(--ink3);margin-top:-8px;margin-bottom:14px}
+.muted{color:var(--ink3);font-size:12px}
+
+.hero{border-radius:26px;padding:24px 28px;margin-bottom:18px;position:relative;overflow:hidden;background:linear-gradient(118deg,#DFF3FF 0%,#E8E9FF 46%,#D9F9EF 100%);border:1px solid #D6EBFA;box-shadow:0 10px 30px rgba(64,140,210,.12)}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),rgba(160,220,255,.35));pointer-events:none}
+.hero h2{font-size:21px;font-weight:800;margin-bottom:6px;position:relative;z-index:1;color:#123A5C}
+.hero p{font-size:13px;color:#4A6C8C;position:relative;z-index:1;max-width:660px}
+.hero .quote-mark{position:absolute;right:22px;top:6px;font-size:100px;color:rgba(80,150,210,.12);font-family:Georgia,serif;line-height:1}
+.hero-sun{position:absolute;right:46px;top:16px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.75);display:grid;place-items:center;font-size:32px;box-shadow:0 8px 22px rgba(120,180,230,.25);animation:petFloat 4s ease-in-out infinite;z-index:1}
+.hero-quote{position:relative;font-size:12px;color:#3F6A8E;margin-top:12px;line-height:1.6;z-index:1;font-weight:600}
+.hero-quote b{color:#E0781F;font-size:13px}
+
+.quote-card{background:linear-gradient(135deg,var(--mint-soft),#EDF9F8);border:1px solid #D4EDE9}
+.quote-card .q-tag{font-size:11px;color:var(--mint);font-weight:800;letter-spacing:1px;margin-bottom:10px}
+.quote-card .q-text{font-size:16px;font-weight:700;line-height:1.7;color:#146F6D;margin-bottom:10px}
+.quote-card .q-from{font-size:12px;color:#5C9A98}
+.quote-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.mini-btn{border:1px solid #D4EDE9;background:#fff;color:#15807E;border-radius:10px;padding:6px 12px;font-size:12px;cursor:pointer;font-weight:600;transition:.15s}
+.mini-btn:hover{background:var(--mint);color:#fff;border-color:var(--mint)}
+.mini-btn.blue{border-color:#C7D9F7;color:#2F6FED}
+.mini-btn.blue:hover{background:var(--peach);border-color:var(--peach);color:#fff}
+
+.stat{border-radius:var(--r2);padding:16px 18px;background:linear-gradient(180deg,#FFFFFF,#FAFDFF);box-shadow:var(--shadow);border:1px solid #E4F0FC;display:flex;align-items:center;gap:13px;transition:.18s}
+.stat:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(46,110,190,.13)}
+.stat .s-ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.stat .s-num{font-size:22px;font-weight:800;line-height:1.1}
+.stat .s-label{font-size:11px;color:var(--ink3);margin-top:2px}
+.s-ico.peach{background:linear-gradient(135deg,#E3F1FF,#F4FAFF)}.s-ico.mint{background:linear-gradient(135deg,#DBFAF1,#F3FEFB)}
+.s-ico.lilac{background:linear-gradient(135deg,#EDE9FF,#F8F6FF)}.s-ico.butter{background:linear-gradient(135deg,#FFF1D6,#FFFAF0)}
+.s-ico.sky{background:linear-gradient(135deg,#DEF4FE,#F3FCFF)}.s-ico.rose{background:linear-gradient(135deg,#FFE6EC,#FFF5F7)}
+
+.task-toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:var(--bg2);border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 13px;border-radius:9px;font-size:12px;cursor:pointer;color:var(--ink2);font-weight:600}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(40,70,110,.12)}
+.add-row{display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.add-row input,.add-row select,.add-row textarea{border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;background:#FAFCFF;color:var(--ink);font-family:inherit;outline:none;transition:.15s}
+.add-row input:focus,.add-row select:focus,.add-row textarea:focus{border-color:var(--peach);box-shadow:0 0 0 3px var(--peach-soft)}
+.add-row input.txt{flex:1;min-width:120px}
+.add-row select{max-width:130px}
+.add-row textarea{width:100%;resize:vertical;min-height:64px}
+.btn-add{border:0;background:linear-gradient(135deg,#3C8DF8,#22B8D6);color:#fff;border-radius:11px;padding:0 18px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap;box-shadow:0 4px 12px rgba(46,140,230,.26)}
+.btn-add:hover{filter:brightness(1.06);transform:translateY(-1px)}
+
+.task-list,.list{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+/* 每日任务/周目标两列网格，卡片更紧凑不占满整行 */
+#dailyList,#weekGoals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start}
+@media(max-width:900px){#dailyList,#weekGoals{grid-template-columns:1fr}}
+#dailyList .empty,#weekGoals .empty{grid-column:1/-1}
+.task,.item{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border-radius:12px;background:#FAFCFF;border:1px solid var(--line);transition:.15s}
+.task:hover,.item:hover{box-shadow:0 3px 12px rgba(40,70,110,.09);transform:translateY(-1px)}
+.task.done,.item.done{opacity:.55}
+.task.done .t-title,.item.done .i-title{text-decoration:line-through;color:var(--ink3)}
+.check{width:21px;height:21px;border-radius:7px;border:2px solid #C6D2E0;flex-shrink:0;cursor:pointer;display:grid;place-items:center;transition:.15s;color:#fff;font-size:13px}
+.check:hover{border-color:var(--mint)}
+.task.done .check,.item.done .check{background:var(--mint);border-color:var(--mint)}
+.t-body,.i-body{flex:1;min-width:0}
+.t-title,.i-title{font-size:13.5px;font-weight:600;word-break:break-word}
+.t-meta,.i-meta{display:flex;gap:7px;margin-top:5px;flex-wrap:wrap;align-items:center}
+.tag{font-size:10px;padding:2px 8px;border-radius:7px;font-weight:700}
+.tag.work{background:var(--sky-soft);color:#0A7BAE}.tag.life{background:var(--mint-soft);color:#0C837F}.tag.grow{background:var(--lilac-soft);color:#514FC0}
+.tag.p-high{background:#FFE4E9;color:#C62E4B}.tag.p-mid{background:var(--butter-soft);color:#A96E05}.tag.p-low{background:#EDF1F6;color:#7C8A9B}
+.tag.date{background:#EEF2F7;color:#7E8C9E}
+.tag.g{background:var(--mint-soft);color:#0C837F}.tag.t{background:var(--sky-soft);color:#0A7BAE}.tag.b{background:var(--peach-soft);color:#2F6FED}.tag.y{background:var(--gold-soft);color:#9A7418}.tag.r{background:var(--rose-soft);color:#C62E4B}
+.t-del,.i-del{border:0;background:transparent;color:var(--ink3);cursor:pointer;font-size:16px;padding:2px 6px;border-radius:7px;opacity:0;transition:.15s}
+.task:hover .t-del,.item:hover .i-del,.t-del[style],.i-del[style]{opacity:1}
+.t-del:hover,.i-del:hover{background:var(--rose-soft);color:var(--rose)}
+.star{cursor:pointer;font-size:17px;color:#C6D2E0;transition:.15s;user-select:none}
+.star.on{color:var(--butter)}
+.empty{text-align:center;padding:32px 16px;color:var(--ink3);font-size:13px}
+.empty .e-ico{font-size:38px;display:block;margin-bottom:10px;opacity:.6}
+
+.daily-head-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.daily-pet{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#FFF3E0,#FFE8D6);display:grid;place-items:center;font-size:27px;flex-shrink:0;box-shadow:0 3px 10px rgba(180,140,100,.15);animation:petFloat 3s ease-in-out infinite}
+.daily-pet-say{font-size:12px;color:var(--ink2);font-weight:600;max-width:240px;line-height:1.5}
+.progress-wrap{display:flex;align-items:center;gap:14px}
+.ring{width:66px;height:66px;flex-shrink:0}
+.ring-info .big{font-size:15px;font-weight:800}.ring-info .sub{font-size:11px;color:var(--ink3)}
+
+.week-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:9px;margin-bottom:18px}
+@media(max-width:820px){.week-strip{grid-template-columns:repeat(4,1fr)}}
+.day-col{background:#FAFCFF;border:1px solid var(--line);border-radius:14px;padding:12px 10px;min-height:128px}
+.day-col.today{border-color:var(--peach);background:var(--peach-soft)}
+.day-col .d-name{font-size:11px;color:var(--ink3);font-weight:700;text-align:center;margin-bottom:8px}
+.day-col.today .d-name{color:var(--peach)}
+.day-col .d-num{font-size:19px;font-weight:800;text-align:center;margin-bottom:9px}
+.day-item{font-size:11px;background:#fff;border-radius:8px;padding:5px 7px;margin-bottom:5px;border-left:3px solid var(--peach);color:var(--ink2)}
+.day-item.done{text-decoration:line-through;opacity:.5}
+
+.goal{padding:15px;border-radius:16px;background:linear-gradient(180deg,#FBFEFF,#F7FBFF);border:1px solid #E3EFFB;margin-bottom:10px;transition:.18s}
+.goal:hover{box-shadow:0 6px 18px rgba(46,110,190,.09);border-color:#CFE4F8}
+.goal.expanded{grid-column:1/-1}
+.goal.g-done{background:linear-gradient(180deg,#EAFBF6,#F4FEFA);border-color:#C7EEE4}
+.goal-top{display:flex;align-items:flex-start;gap:10px}
+.goal-title{font-size:14px;font-weight:700;flex:1}
+.goal.g-done .goal-title{text-decoration:line-through;color:var(--ink3)}
+.goal-actions{display:flex;gap:6px}
+
+.review-block{background:#FAFCFF;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.review-block h3{font-size:14px;font-weight:800;margin-bottom:12px}
+.review-block textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;font-size:13px;font-family:inherit;resize:vertical;min-height:70px;background:#fff;color:var(--ink);outline:none;line-height:1.6}
+.review-block textarea:focus{border-color:var(--mint2);box-shadow:0 0 0 3px var(--mint-soft)}
+.review-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.review-grid{grid-template-columns:1fr}}
+
+.inbox-item{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:#FAFCFF;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.inbox-item .dot{width:8px;height:8px;border-radius:50%;background:var(--butter);margin-top:7px;flex-shrink:0}
+.inbox-item .txt{flex:1;font-size:13px}
+.inbox-item .convert{font-size:11px;color:var(--peach);cursor:pointer;font-weight:700;white-space:nowrap}
+
+/* 七个人物法 */
+.person-row{display:grid;grid-template-columns:120px 1.2fr 1fr 1.6fr;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:820px){.person-row{grid-template-columns:1fr}}
+.person-row input,.person-row select{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;font-family:inherit;background:#FAFCFF;outline:none;width:100%}
+.freq-bar{display:flex;align-items:center;gap:8px;margin:6px 0}
+.freq-bar .name{width:120px;font-size:12px;font-weight:600}
+.freq-bar .bar{height:16px;border-radius:6px;background:linear-gradient(90deg,var(--peach2),var(--mint2))}
+.freq-bar .cnt{font-size:11px;color:var(--ink3)}
+.note-box{background:var(--gold-soft);border:1px solid #EFE0B4;border-radius:11px;padding:11px 14px;font-size:12px;color:#8A6A1C;margin:12px 0}
+.step-row{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.step-row:last-child{border-bottom:0}
+.step-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--peach-soft);color:var(--peach);font-size:12px;font-weight:800;flex-shrink:0}
+.step-con b{font-size:13px;display:block;margin-bottom:3px}
+.step-con p{font-size:12px;color:var(--ink2)}
+.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.habit:last-child{border-bottom:0}
+.habit .h-name{flex:1;font-size:13px;font-weight:600}
+.d{width:20px;height:20px;border-radius:6px;background:#E8EFEA;display:grid;place-items:center;font-size:10px;color:var(--ink3);cursor:pointer}
+.d.on{background:var(--mint);color:#fff}.d.today{outline:2px solid var(--gold)}
+.io-col{border-radius:14px;padding:16px;border:1px solid var(--line)}
+.io-col.in{background:linear-gradient(135deg,var(--sky-soft),#F2F8FC)}
+.io-col.out{background:linear-gradient(135deg,var(--gold-soft),#FDF8EA)}
+.io-col h3{font-size:14px;font-weight:800;margin-bottom:10px}
+.io-col.in h3{color:var(--sky)}.io-col.out h3{color:#9A7418}
+.io-item{font-size:12px;padding:7px 10px;background:#fff;border-radius:8px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.table th,.table td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.table th{background:var(--peach-soft);color:#2A5FA8;font-weight:700}
+
+.overlay{position:fixed;inset:0;background:rgba(20,35,55,.42);backdrop-filter:blur(3px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:22px;padding:26px;max-width:680px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:var(--shadow2)}
+.modal h3{font-size:18px;font-weight:800;margin-bottom:6px}
+.modal .m-sub{font-size:12px;color:var(--ink3);margin-bottom:18px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.prompt-text{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;font-family:"SFMono-Regular",Consolas,monospace;font-size:12px;line-height:1.75;white-space:pre-wrap;max-height:52vh;overflow-y:auto;color:#334455}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:12px;font-size:13px;opacity:0;transition:.3s;z-index:99;pointer-events:none;box-shadow:var(--shadow2)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.hint-bar{font-size:11px;color:var(--ink3);margin-top:12px;display:flex;gap:6px;align-items:center}
+.week-nav{display:flex;align-items:center;gap:10px}
+.week-nav button{border:1px solid var(--line);background:#fff;border-radius:9px;width:30px;height:30px;cursor:pointer;color:var(--ink2);font-size:15px}
+.week-nav button:hover{border-color:var(--peach2);color:var(--peach)}
+.remind-row{margin:4px 0 16px}
+.switch-wrap{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+.switch-wrap input{display:none}
+.switch{width:42px;height:24px;border-radius:12px;background:#C6D2E0;position:relative;transition:.2s;flex-shrink:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.switch-wrap input:checked + .switch{background:var(--peach)}
+.switch-wrap input:checked + .switch::after{transform:translateX(18px)}
+.remind-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:700px){.remind-grid{grid-template-columns:1fr}}
+.remind-field{display:flex;flex-direction:column;gap:7px}
+.remind-field span{font-size:12px;color:var(--ink2);font-weight:600}
+.remind-field input[type=time]{border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:#FAFCFF;outline:none;max-width:180px}
+.badge-tag{display:inline-block;font-size:10px;padding:2px 9px;border-radius:8px;background:var(--lilac-soft);color:var(--lilac);font-weight:800;margin-left:6px}
+
+/* ---------- 云端同步 ---------- */
+.sync-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:6px;background:#A9BCCE;vertical-align:middle}
+.sync-dot.s-ok{background:#10BF9F;box-shadow:0 0 0 3px rgba(16,191,159,.16)}
+.sync-dot.s-syncing{background:#FFB020;animation:syncPulse 1s ease-in-out infinite}
+.sync-dot.s-error{background:#FF5E7A}
+@keyframes syncPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.sync-card{padding:2px 0}
+.sync-note{font-size:12.5px;color:var(--ink2);line-height:1.75;margin-bottom:12px}
+.sync-full{display:block;width:100%;height:42px;margin-top:8px;font-size:13px}
+.sync-or{display:flex;align-items:center;gap:10px;color:var(--ink3);font-size:11px;margin:14px 0}
+.sync-or::before,.sync-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.sync-mail input{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;font-family:inherit;background:#FAFDFF;color:var(--ink);outline:none;margin-bottom:8px}
+.sync-mail input:focus{border-color:var(--peach);box-shadow:0 0 0 3px var(--peach-soft)}
+.sync-mail-row{display:flex;gap:8px;margin-bottom:8px}
+.sync-mail-row input{margin-bottom:0;flex:1;min-width:0}
+.sync-mail-row .mini-btn{white-space:nowrap}
+.sync-err{font-size:12px;color:var(--rose);margin-top:8px;min-height:16px}
+.sync-err.ok{color:var(--mint)}
+.sync-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.sync-row b{font-size:13px}
+.sync-badge{color:var(--mint);font-size:12px;line-height:1.5}
+.sync-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ---------- 进度条（任务/周/月） ---------- */
+.tag.time-tag{background:var(--peach-soft);color:#2F6FED}
+.pg-row{display:flex;align-items:center;gap:6px;margin-top:5px}
+.pg-track{position:relative;width:84px;flex:0 0 84px;height:5px;background:#E8EFF7;border-radius:6px}
+.pg-fill{position:absolute;left:0;top:0;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--mint2),var(--peach));transition:width .12s}
+.pg-track input[type=range]{position:absolute;inset:-7px 0;width:100%;height:21px;opacity:0;cursor:pointer;margin:0}
+.pg-num{font-size:10px;font-weight:800;color:var(--peach);min-width:32px;text-align:right}
+/* 今日页 · 进行中的目标（迷你节点进度） */
+.tgoal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tgoal{padding:13px 15px;border-radius:15px;background:linear-gradient(135deg,#F7FCFF,#F2F8FF);border:1px solid #E2EFFB}
+.tg-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tg-top b{font-size:13px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg-pct{font-size:11px;font-weight:800;color:#2C7FBF;background:#E6F4FF;padding:2px 8px;border-radius:8px;flex-shrink:0}
+.tg-track{height:6px;border-radius:5px;background:#E6EFF8;overflow:hidden}
+.tg-fill{height:100%;border-radius:5px;background:linear-gradient(90deg,#3FD9BC,#2E7CF6);transition:width .3s}
+.tg-dots{display:flex;align-items:center;gap:5px;margin-top:9px;flex-wrap:wrap}
+.mini-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid #C3D8EA;background:#fff;display:inline-grid;place-items:center;font-size:9px;color:#fff;line-height:1}
+.mini-dot.on{background:linear-gradient(135deg,#3FD9BC,#10BF9F);border-color:#10BF9F}
+.tg-dots .muted{font-size:10.5px;margin-left:2px}
+.task-memo{margin-top:5px}
+.task-memo input{width:100%;border:1px dashed var(--line);border-radius:7px;padding:4px 8px;font-size:11px;color:var(--ink2);background:#fff;outline:none;font-family:inherit}
+.task-memo input:focus{border-style:solid;border-color:var(--peach);box-shadow:0 0 0 2px var(--peach-soft)}
+.task-memo input::placeholder{color:var(--ink3)}
+/* 任务卡片 v2：紧凑 + 分类色条 */
+.task-v2{position:relative;padding:10px 12px 10px 15px;border-radius:12px;overflow:hidden}
+.task-v2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px;background:var(--sky)}
+.task-v2.dom-work::before{background:#3B9ED8}.task-v2.dom-life::before{background:var(--mint)}
+.task-v2.dom-grow::before{background:var(--lilac)}.task-v2.dom-sport::before{background:var(--butter)}
+.task-v2 .t-body{min-width:0;flex:1}
+.t-line1{display:flex;align-items:center;gap:8px}
+.t-line1 .t-title{cursor:pointer;flex:1;min-width:0}
+.t-mini{font-size:12px;color:var(--ink3);cursor:pointer;opacity:.5;transition:.15s;flex-shrink:0}
+.t-mini.has{opacity:1}.t-mini:hover{transform:scale(1.2)}
+.t-line2{display:flex;align-items:center;gap:6px;margin-top:6px;flex-wrap:wrap}
+.t-line2 .pg-row{margin-top:0;margin-left:auto}
+.task-v2 .task-memo{margin-top:7px}
+/* 任务卡片展开态：跨两列，露出拆解面板 */
+.task-v2.expanded{grid-column:1/-1}
+.task-v2 .mini-edit{border:1px solid transparent;background:#EEF2F7;cursor:pointer;font-family:inherit;transition:.15s}
+.task-v2 .mini-edit:hover{border-color:var(--peach);color:var(--peach);background:var(--peach-soft)}
+.step-count{font-size:10px;font-weight:800;color:var(--peach);background:var(--peach-soft);padding:2px 7px;border-radius:7px;cursor:pointer;flex-shrink:0}
+/* 拆解面板：横向节点时间轴 */
+.steps-panel{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);animation:fade .2s ease}
+.steps-title{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:9px;display:flex;align-items:center;gap:8px}
+.steps-title .muted{font-weight:500}
+.steps-timeline{position:relative;display:flex;overflow-x:auto;padding:4px 0 2px;scrollbar-width:thin}
+.steps-timeline::-webkit-scrollbar{height:5px}
+.steps-timeline::-webkit-scrollbar-thumb{background:#D6E6F6;border-radius:4px}
+.step{position:relative;flex:1 0 150px;min-width:150px;display:flex;flex-direction:column;align-items:center;padding:0 4px 6px;text-align:center}
+.step::after{content:"";position:absolute;top:53px;left:50%;right:-50%;height:3px;border-radius:3px;background:#DCE9F6}
+.step:last-child::after{display:none}
+.step.done::after{background:linear-gradient(90deg,var(--mint),#A7EEDD)}
+.step-text{height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--ink);line-height:1.35;outline:none;border-radius:7px;padding:0 3px;overflow:hidden;word-break:break-word;transition:.15s;width:100%}
+.step-text:focus{background:#fff;box-shadow:0 0 0 2px var(--peach-soft);overflow:visible;height:auto;min-height:32px}
+.step.done .step-text{color:var(--ink3);text-decoration:line-through;text-decoration-thickness:1px}
+.step-dot{width:26px;height:26px;border-radius:50%;background:#fff;border:2px dashed #B9CFE4;display:grid;place-items:center;font-size:11px;font-weight:800;color:#8CA3BA;cursor:pointer;flex-shrink:0;z-index:1;margin:6px 0 7px;transition:.18s}
+.step-dot:hover{border-color:var(--mint);color:var(--mint);transform:scale(1.12)}
+.step.done .step-dot{background:linear-gradient(135deg,var(--mint2),var(--mint));border:2px solid var(--mint);color:#fff;box-shadow:0 4px 12px rgba(16,191,159,.32)}
+.step-meta{display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.step-tag{border:1px dashed #D3E4F5;background:transparent;border-radius:7px;padding:1px 6px;font-size:10px;color:var(--ink3);cursor:pointer;font-family:inherit;transition:.15s;white-space:nowrap}
+.step-tag.has{border-style:solid;border-color:#BFE0F8;background:#EFF8FF;color:#2C7FBF}
+.step-tag:hover{border-color:var(--peach);color:var(--peach)}
+.step-del{position:absolute;right:2px;top:-2px;border:0;background:transparent;color:#B9CFE4;cursor:pointer;font-size:13px;padding:0 4px;border-radius:6px;opacity:0;flex-shrink:0;transition:.15s;line-height:1.4}
+.step:hover .step-del{opacity:1}
+.step-del:hover{background:var(--rose-soft);color:var(--rose)}
+.step-empty{font-size:11.5px;color:var(--ink3);padding:6px 0 8px}
+.step-add{display:flex;gap:6px;margin-top:6px}
+.step-add input{flex:1;min-width:0;border:1px dashed var(--line);border-radius:9px;padding:7px 11px;font-size:12px;font-family:inherit;background:#FAFDFF;color:var(--ink);outline:none}
+.step-add input:focus{border-style:solid;border-color:var(--peach);box-shadow:0 0 0 2px var(--peach-soft)}
+.step-add-btn{border:0;background:linear-gradient(135deg,#3C8DF8,#22B8D6);color:#fff;border-radius:9px;width:34px;font-size:16px;cursor:pointer;flex-shrink:0;transition:.15s}
+.step-add-btn:hover{filter:brightness(1.08)}
+.step-empty{font-size:11.5px;color:var(--ink3);padding:6px 0 8px}
+.step-add{display:flex;gap:6px;margin-top:4px}
+.step-add input{flex:1;min-width:0;border:1px dashed var(--line);border-radius:9px;padding:7px 11px;font-size:12px;font-family:inherit;background:#FAFCFF;color:var(--ink);outline:none}
+.step-add input:focus{border-style:solid;border-color:var(--peach);box-shadow:0 0 0 2px var(--peach-soft)}
+.step-add-btn{border:0;background:var(--peach);color:#fff;border-radius:9px;width:34px;font-size:16px;cursor:pointer;flex-shrink:0;transition:.15s}
+.step-add-btn:hover{background:#2159D6}
+.task.done .pg-fill,.goal.g-done .pg-fill{background:var(--mint)}
+.goal-body{flex:1;min-width:0}
+.goal-body .goal-title{margin-bottom:2px}
+.btn-add.checked{background:var(--mint)}
+.btn-add.checked:hover{background:#0B8E8D}
+
+/* ---------- 每日心情 ---------- */
+.mood-picker{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.mood-opt{cursor:pointer;border:2px solid var(--line);border-radius:12px;padding:6px 9px;min-width:58px;text-align:center;background:#FAFCFF;transition:.15s}
+.mood-opt:hover{transform:translateY(-2px);border-color:var(--peach2)}
+.mood-opt.on{border-color:var(--peach);background:var(--peach-soft);box-shadow:0 3px 10px rgba(47,111,237,.15)}
+.mood-opt .m-e{display:block;font-size:23px;line-height:1.2}
+.mood-opt .m-l{display:block;font-size:10px;color:var(--ink2);margin-top:2px;font-weight:600}
+.mood-input-row{display:flex;gap:8px;align-items:center}
+.mood-input-row input{flex:1;border:1px solid var(--line);border-radius:11px;padding:10px 13px;font-size:13px;font-family:inherit;background:#FAFCFF;color:var(--ink);outline:none;min-width:0}
+.mood-input-row input:focus{border-color:var(--peach);box-shadow:0 0 0 3px var(--peach-soft)}
+.mood-input-row input::placeholder{color:var(--ink3)}
+/* 萌宠对话气泡 */
+.pet-talk{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FFF7EC,#FFF1F5);border:1px solid #F5E3D0}
+.pet-avatar{width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;flex-shrink:0;box-shadow:0 3px 10px rgba(180,140,100,.15);animation:petFloat 3s ease-in-out infinite}
+@keyframes petFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pet-bubble{flex:1;min-width:0}
+.pet-name{font-size:11px;color:#C88A4A;font-weight:800;margin-bottom:3px}
+.pet-text{font-size:13px;color:#7A5A3A;line-height:1.6;font-weight:600}
+.voice-choose{display:flex;align-items:center;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+.vc-label{font-size:11px;color:var(--ink3);font-weight:700}
+.vc-opts{display:flex;gap:6px;flex-wrap:wrap}
+.vc-opt{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 12px;font-size:11.5px;cursor:pointer;color:var(--ink2);font-weight:600;transition:.15s;font-family:inherit}
+.vc-opt:hover{border-color:var(--peach2)}
+.vc-opt.on{border-color:var(--peach);background:var(--peach-soft);color:#2F6FED;font-weight:800}
+.pet-replay{border:1px solid #F0D9BE;background:#fff;border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px;flex-shrink:0;transition:.15s}
+.pet-replay:hover{background:var(--peach);color:#fff;border-color:var(--peach)}
+@media(max-width:820px){.pet-avatar{width:42px;height:42px;font-size:25px}}
+/* 心情总结 */
+.mood-sum-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:820px){.mood-sum-grid{grid-template-columns:repeat(2,1fr)}}
+.mood-stat{background:#FAFCFF;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-align:center}
+.mood-stat .ms-num{font-size:22px;font-weight:800;color:var(--peach)}
+.mood-stat .ms-l{font-size:11px;color:var(--ink3);margin-top:2px}
+.mood-bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px}
+.mood-bar-row .mb-e{font-size:18px;width:24px;text-align:center}
+.mood-bar-row .mb-name{width:48px;color:var(--ink2)}
+.mood-bar-row .mb-track{flex:1;height:9px;background:#EEF2F7;border-radius:6px;overflow:hidden}
+.mood-bar-row .mb-fill{height:100%;background:linear-gradient(90deg,var(--mint2),var(--peach));border-radius:6px}
+.mood-bar-row .mb-c{width:34px;text-align:right;color:var(--ink2);font-weight:700}
+.mood-insight{margin-top:12px;padding:13px 15px;border-radius:12px;background:linear-gradient(135deg,var(--mint-soft),#EAF6F4);border:1px solid #D4EDE9;font-size:13px;line-height:1.75;color:#146F6D}
+
+/* ---------- 21天习惯养成 ---------- */
+.habit-card{margin-bottom:16px}
+.habit-progress{position:relative;height:14px;background:#E8EFF7;border-radius:8px;margin-bottom:12px;overflow:hidden}
+.habit-progress .pg-fill{height:100%}
+.habit-progress span{position:absolute;right:9px;top:0;font-size:10px;font-weight:800;color:var(--ink2);line-height:14px}
+.habit-cells{display:grid;grid-template-columns:repeat(21,1fr);gap:4px;margin-bottom:14px}
+@media(max-width:820px){.habit-cells{grid-template-columns:repeat(7,1fr)}}
+.habit-cell{aspect-ratio:1;border-radius:6px;background:#EDF1F6;display:grid;place-items:center;font-size:10px;color:var(--ink3);font-weight:700}
+.habit-cell.on{background:linear-gradient(135deg,var(--mint2),var(--mint));color:#fff}
+.habit-cell.today{outline:2px solid var(--butter);outline-offset:1px}
+.habit-check-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.habit-check-row label{font-size:12px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px}
+.habit-check-row input[type=time]{border:1px solid var(--line);border-radius:9px;padding:7px 9px;font-size:13px;font-family:inherit;color:var(--ink);background:#FAFCFF;outline:none}
+.habit-check-row .btn-add{padding:9px 16px}
+.habit-logs{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink2)}
+.habit-logs b{color:var(--ink)}
+.habit-log-line{padding:3px 0;color:var(--ink2)}
+
+/* ---------- 日历通用 ---------- */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+/* ---------- 心情日历（紧凑，一屏放下） ---------- */
+#moodCalendar .cal-grid{gap:4px}
+.cal-wd{text-align:center;font-size:11px;color:var(--ink3);font-weight:700;padding:3px 0}
+.cal-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;background:#FAFCFF;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:.15s}
+#moodCalendar .cal-cell{aspect-ratio:auto;height:54px;min-height:0;padding:3px 2px;gap:0;justify-content:flex-start;position:relative;overflow:hidden}
+#moodCalendar .cal-cell .cal-d{display:flex;align-items:baseline;gap:2px;line-height:1}
+#moodCalendar .cal-e{font-size:13px;line-height:1.15;margin-top:1px}
+.cal-mnote{font-size:8px;color:var(--ink3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.1;margin-top:1px}
+#moodCalendar .cal-lunar{font-size:7px}
+.mood-inline{position:absolute;inset:0;width:100%;height:100%;border:2px solid var(--peach);border-radius:8px;font-size:10px;padding:3px 4px;outline:none;background:#fff;z-index:5;font-family:inherit;box-shadow:0 2px 10px rgba(47,111,237,.2)}
+.mood-cal-tip{font-size:11px;color:var(--ink3);margin-top:8px;text-align:center}
+.cal-cell:hover{border-color:var(--peach2);background:var(--peach-soft)}
+.cal-cell.blank{background:transparent;border-color:transparent;cursor:default}
+.cal-cell.blank:hover{background:transparent}
+.cal-cell.today{border-color:var(--peach);box-shadow:0 0 0 1px var(--peach) inset}
+.cal-cell.sel{background:var(--peach-soft);border-color:var(--peach)}
+.cal-cell .cal-d{font-size:11px;color:var(--ink2);font-weight:700}
+.cal-cell.has .cal-d{color:var(--ink)}
+.cal-lunar{font-size:8px;color:var(--ink3);line-height:1;white-space:nowrap}
+.cal-lunar.lunar-festival{color:#D9694C;font-weight:800}
+.cal-lunar.lunar-first{color:var(--peach)}
+.cal-cell .cal-e{font-size:16px;line-height:1}
+.cal-cell .cal-note{font-size:9px;color:var(--ink3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cal-year{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+@media(max-width:820px){.cal-year{grid-template-columns:repeat(3,1fr)}}
+.cal-month{border:1px solid var(--line);border-radius:11px;padding:9px;background:#FAFCFF}
+.cal-month h4{font-size:11px;color:var(--ink2);margin-bottom:6px;text-align:center}
+.cal-month .mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-month .mini-c{aspect-ratio:1;border-radius:4px;background:#EDF1F6;display:grid;place-items:center;font-size:10px}
+.cal-month .mini-c.has{background:var(--peach-soft)}
+.cal-month .mood-dots{font-size:11px;line-height:1.4;margin-top:7px;text-align:center;min-height:16px}
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink2);margin-top:10px}
+.cal-legend span{display:inline-flex;align-items:center;gap:4px}
+.cal-day-detail{margin-top:10px;padding:10px 13px;border-radius:12px;background:var(--peach-soft);font-size:12px}
+
+/* ---------- 月计划日历（放大占满右侧，格内可输入文字） ---------- */
+#monthCalGrid{gap:7px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#monthCalGrid .cal-cell{aspect-ratio:auto;width:100%;height:82px;min-height:0;justify-content:flex-start;padding:6px;border-radius:10px}
+#monthCalGrid .cal-cell .cal-d{font-size:12px;align-self:flex-start}
+#monthCalGrid .cal-lunar{font-size:9px;color:var(--ink3);font-weight:500;margin-left:2px}
+#monthCalGrid .cal-cell .goal-mini{font-size:10px;line-height:1.3;color:var(--peach);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;font-weight:600}
+#monthCalGrid .cal-cell .goal-add{font-size:16px;color:var(--ink3);opacity:0}
+#monthCalGrid .cal-cell:hover .goal-add{opacity:1}
+#monthCalGrid .cal-inline{width:100%;margin-top:3px;border:1px solid var(--peach);border-radius:6px;padding:3px 5px;font-size:10px;font-family:inherit;outline:none;color:var(--ink);background:#fff;box-shadow:0 2px 8px rgba(47,111,237,.18)}
+/* 本月主题卡（灵趣版） */
+.theme-card{position:relative;background:linear-gradient(135deg,#FFF8EE 0%,#F4EEFF 100%);border:1px solid #F0E2F5;overflow:hidden}
+.theme-spark{position:absolute;top:10px;right:14px;font-size:22px;opacity:.7;animation:petFloat 3.5s ease-in-out infinite}
+.theme-label{font-size:11px;font-weight:800;letter-spacing:2px;color:#B98A57;margin-bottom:8px}
+.theme-view{font-size:24px;font-weight:800;color:#5B4A6E;line-height:1.4;cursor:pointer;padding:4px 0;min-height:38px;word-break:break-word}
+.theme-view::before{content:'「';color:#C9A9E0;margin-right:2px}
+.theme-view::after{content:'」';color:#C9A9E0;margin-left:2px}
+.theme-view.empty{font-size:14px;font-weight:600;color:#A99BB5}
+.theme-view.empty::before,.theme-view.empty::after{content:''}
+.theme-edit{display:flex;gap:6px;align-items:center}
+.theme-edit input{flex:1;min-width:0;border:1px solid #E4D5F0;border-radius:11px;padding:9px 12px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink);outline:none;font-weight:700}
+.theme-edit input:focus{border-color:#C9A9E0;box-shadow:0 0 0 3px #F2E9FA}
+.theme-ok{border:0;background:#C9A9E0;color:#fff;border-radius:11px;width:38px;height:38px;font-size:17px;cursor:pointer;flex-shrink:0;transition:.15s}
+.theme-ok:hover{background:#B491D6}
+.theme-hint{font-size:11px;color:#B0A0BE;margin-top:7px}
+.monthly-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}
+@media(max-width:1080px){.monthly-layout{grid-template-columns:1fr}}
+
+/* ---------- 复盘列表美化 ---------- */
+.review-card{border:1px solid var(--line);border-radius:12px;background:#FAFCFF;margin-bottom:8px;overflow:hidden}
+.review-card .rc-head{display:flex;align-items:center;gap:10px;padding:10px 13px;cursor:pointer;transition:.15s}
+.review-card .rc-head:hover{background:#F2F7FD}
+.review-card .rc-date{font-size:12px;font-weight:800;color:var(--ink)}
+.review-card .rc-auto{font-size:10px;background:var(--peach-soft);color:var(--peach);padding:2px 7px;border-radius:6px;font-weight:700}
+.review-card .rc-preview{flex:1;font-size:11px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.review-card .rc-arrow{color:var(--ink3);font-size:12px;transition:.2s}
+.review-card.open .rc-arrow{transform:rotate(90deg)}
+.review-card .rc-body{display:none;padding:0 13px 13px}
+.review-card.open .rc-body{display:block}
+.review-card .rc-field{margin-bottom:8px;font-size:12px}
+.review-card .rc-field b{color:var(--ink2);display:block;margin-bottom:2px}
+.review-card .rc-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.auto-review-btn{border:1px dashed var(--peach2);background:var(--peach-soft);color:#2A5FA8;border-radius:10px;padding:8px 13px;font-size:12px;cursor:pointer;font-weight:700;transition:.15s}
+.auto-review-btn:hover{background:var(--peach);color:#fff;border-style:solid}
+
+/* ---------- 方法速查卡片 ---------- */
+.method-card{border:1px solid var(--line);border-radius:13px;background:#FAFCFF;padding:12px 14px;cursor:pointer;transition:.15s}
+.method-card:hover{border-color:var(--peach2);box-shadow:0 3px 12px rgba(40,70,110,.08)}
+.mc-head{display:flex;align-items:center;gap:10px}
+.mc-ico{font-size:22px;width:32px;text-align:center;flex-shrink:0}
+.mc-title{flex:1;min-width:0}
+.mc-title b{font-size:13.5px;display:block}
+.mc-title .tag{margin-top:4px;display:inline-block}
+.mc-arrow{color:var(--ink3);font-size:13px;transition:.2s}
+.method-card.open .mc-arrow{transform:rotate(180deg)}
+.mc-detail{display:none;font-size:12px;color:var(--ink2);line-height:1.8;padding:12px 2px 2px;border-top:1px dashed var(--line);margin-top:10px}
+.method-card.open .mc-detail{display:block}
+
+/* ---------- 能量补给精简 ---------- */
+.energy-card{max-width:760px;margin:0 auto;padding:34px 30px;text-align:center}
+.energy-card .card-head{justify-content:center;display:block}
+.energy-card .card-head h2{justify-content:center}
+.energy-quote{font-size:20px;font-weight:700;line-height:1.9;color:var(--ink);padding:24px 10px;min-height:120px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- 表单字段美化 ---------- */
+.field-wrap{display:flex;flex-direction:column;gap:4px}
+.fw-label{font-size:10px;color:var(--ink3);font-weight:700;padding-left:2px}
+.field-wrap select{border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px;background:#FAFCFF;color:var(--ink);font-family:inherit;outline:none;height:40px;max-width:190px}
+.field-wrap select:focus{border-color:var(--peach);box-shadow:0 0 0 3px var(--peach-soft)}
+.prio-picker{display:flex;background:var(--bg2);border-radius:10px;padding:3px;gap:2px;height:40px}
+.prio-picker button{border:0;background:transparent;padding:0 11px;border-radius:8px;font-size:12px;cursor:pointer;color:var(--ink2);font-weight:700;display:flex;align-items:center;gap:5px;transition:.15s}
+.prio-picker button:hover{background:#fff}
+.prio-picker button.on{background:#fff;box-shadow:0 2px 8px rgba(40,70,110,.12);color:var(--ink)}
+.pd{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.pd.high{background:#E5484D;box-shadow:0 0 0 2px #FDE8E9}
+.pd.mid{background:#F5A524;box-shadow:0 0 0 2px #FFF3DF}
+.pd.low{background:#30A46C;box-shadow:0 0 0 2px #E3F7F5}
+.date-pick{position:relative;display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:11px;padding:0 10px;height:40px;background:#FAFCFF;font-size:12px;color:var(--ink);white-space:nowrap;cursor:pointer;min-width:108px}
+.date-pick:hover{border-color:var(--peach2)}
+.date-pick:focus-within{border-color:var(--peach);box-shadow:0 0 0 3px var(--peach-soft)}
+.dp-ico{font-size:13px}
+.date-pick input[type=date],.date-pick input[type=time]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;background:transparent;font-size:14px}
+/* 原生日期/时间控件（可见可点击，可靠唤起选择器） */
+.native-pick{border:1px solid var(--line);border-radius:11px;padding:0 10px;height:40px;background:#FAFCFF;color:var(--ink);font-family:inherit;font-size:12.5px;outline:none;cursor:pointer;min-width:132px;transition:.15s}
+.native-pick:hover{border-color:var(--peach2)}
+.native-pick:focus{border-color:var(--peach);box-shadow:0 0 0 3px var(--peach-soft)}
+.native-pick::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.55}
+/* 语音输入按钮 */
+.voice-btn{border:1px solid var(--line);background:#fff;border-radius:11px;width:40px;height:40px;flex-shrink:0;cursor:pointer;font-size:16px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2)}
+.voice-btn:hover{border-color:var(--peach);background:var(--peach-soft);transform:scale(1.05)}
+.voice-btn.on{background:#E5484D;border-color:#E5484D;animation:voicePulse 1s infinite;color:#fff}
+@keyframes voicePulse{0%,100%{box-shadow:0 0 0 0 rgba(229,72,77,.5)}50%{box-shadow:0 0 0 7px rgba(229,72,77,0)}}
+.voice-listening{border-color:#E5484D!important;box-shadow:0 0 0 3px rgba(229,72,77,.15)!important}
+/* 自定义日期/时间选择器 */
+.pick-btn{border:1px solid var(--line);border-radius:11px;padding:0 14px;height:40px;background:#FAFCFF;color:var(--ink3);font-family:inherit;font-size:12.5px;cursor:pointer;min-width:110px;text-align:left;transition:.15s}
+.pick-btn:hover{border-color:var(--peach2)}
+.pick-btn.has{color:var(--ink);font-weight:700;background:#fff}
+.picker-pop{position:absolute;z-index:200;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(30,50,90,.18);padding:12px;width:246px;animation:fade .18s ease}
+.pk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.pk-head b{font-size:13px}
+.pk-head button{border:1px solid var(--line);background:#fff;border-radius:8px;width:26px;height:26px;cursor:pointer;color:var(--ink2)}
+.pk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.pk-wd{text-align:center;font-size:10px;color:var(--ink3);font-weight:700;padding:2px 0}
+.pk-cell{aspect-ratio:1;display:grid;place-items:center;font-size:12px;border-radius:7px;cursor:pointer;color:var(--ink);transition:.12s}
+.pk-cell:hover{background:var(--peach-soft)}
+.pk-cell.blank{cursor:default}.pk-cell.blank:hover{background:transparent}
+.pk-cell.today{color:var(--peach);font-weight:800}
+.pk-cell.on{background:var(--peach);color:#fff;font-weight:800}
+.pk-quick{display:flex;gap:6px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.pk-quick button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 0;font-size:11px;cursor:pointer;color:var(--ink2);font-weight:600}
+.pk-quick button:hover{border-color:var(--peach);color:var(--peach)}
+.pk-time{width:200px}
+.pk-time-title{font-size:12px;font-weight:800;color:var(--ink2);margin-bottom:8px;text-align:center}
+.pk-time-row{display:flex;align-items:center;justify-content:center;gap:8px}
+.pk-col{height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin;flex:1}
+.pk-topt{padding:5px 0;text-align:center;font-size:12px;border-radius:7px;cursor:pointer;color:var(--ink);flex-shrink:0}
+.pk-topt:hover{background:var(--peach-soft)}
+.pk-topt.on{background:var(--peach);color:#fff;font-weight:800}
+.pk-colon{font-weight:800;color:var(--ink2)}
+/* ---------- 手机横屏（landscape，高度 ≤ 560px）：侧栏收成窄条，内容横向铺开 ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .app{max-width:none}
+  .sidebar{width:66px;padding:8px 8px 10px;overflow-y:auto}
+  .brand{padding:0 0 8px;justify-content:center}
+  .brand-logo{width:34px;height:34px;border-radius:11px;font-size:17px}
+  .brand-name,.brand-sub,.nav-label,.nav-item span:not(.nav-ico),.nav-badge,.side-foot,.nav-sep{display:none}
+  .nav{gap:2px}
+  .nav-item{justify-content:center;padding:9px 0;border-radius:10px}
+  .nav-item.active::before{display:none}
+  .nav-ico{font-size:16px;width:auto}
+  .main{padding:10px 14px 26px}
+  .topbar{margin-bottom:10px;gap:8px}
+  .greeting h1{font-size:18px}
+  .greeting .date{font-size:11px}
+  .chip-btn{padding:6px 10px;font-size:12px;border-radius:10px}
+  .hero{padding:13px 16px;border-radius:18px;margin-bottom:10px}
+  .hero h2{font-size:16px;margin-bottom:3px}
+  .hero p{font-size:11.5px}
+  .hero-quote{margin-top:5px;font-size:11px}
+  .hero-sun{width:38px;height:38px;font-size:20px;right:24px;top:10px}
+  .hero .quote-mark{display:none}
+  .card{padding:14px 16px;border-radius:16px}
+  .card h2{font-size:14px;margin-bottom:10px}
+  .card .sub{display:none}
+  .grid{gap:10px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  #dailyList,#weekGoals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .week-strip{grid-template-columns:repeat(7,1fr);gap:6px}
+  .day-col{min-height:auto;padding:8px 6px;border-radius:11px}
+  .day-col .d-name{font-size:10px;margin-bottom:4px}
+  .day-col .d-num{font-size:15px;margin-bottom:5px}
+  .day-item{font-size:10px;padding:3px 5px;margin-bottom:4px}
+  .stat{padding:10px 12px;gap:10px}
+  .stat .s-ico{width:34px;height:34px;font-size:17px;border-radius:10px}
+  .stat .s-num{font-size:18px}
+  .stat .s-label{font-size:10px}
+  .task,.item{padding:8px 10px}
+  .task-toolbar{margin-bottom:10px}
+  .mood-picker{gap:6px;margin-bottom:8px}
+  .mood-opt{padding:4px 6px;min-width:48px}
+  .mood-opt .m-e{font-size:19px}
+  .monthly-layout{gap:10px}
+  .toast{bottom:14px}
+  .steps-timeline{overflow-x:auto}
+  /* 添加行在横屏下一行装完 */
+  .add-row{gap:6px;margin-bottom:4px}
+  .add-row input,.add-row select,.add-row textarea{padding:7px 10px;font-size:12px;border-radius:9px}
+  .add-row input.txt{min-width:90px}
+  .add-row select{max-width:104px}
+  .field-wrap .fw-label{font-size:9.5px;margin-bottom:3px}
+  .btn-add{padding:0 13px;font-size:12px;border-radius:9px}
+  .add-row .btn-add{height:34px!important}
+  .task-toolbar .muted{display:none}
+  .daily-pet{width:34px;height:34px;font-size:20px}
+  .daily-pet-say{font-size:11px;max-width:150px}
+  .ring{width:50px;height:50px}
+  .ring-info .big{font-size:13px}
+  .ring-info .sub{font-size:10px}
+  .card-head{margin-bottom:8px}
+  .muted,.hint-bar{font-size:10.5px}
+  .task-v2{padding:8px 10px 8px 13px}
+  .t-title{font-size:12.5px}
+  .tag{font-size:9.5px;padding:1px 6px}
+  .modal{max-height:93vh;padding:16px 20px;border-radius:16px}
+  .modal h3{font-size:15px;margin-bottom:4px}
+  .modal .m-sub{font-size:11px;margin-bottom:10px}
+  .modal-actions{margin-top:12px}
+  .sync-note{font-size:11.5px;margin-bottom:8px;line-height:1.6}
+  .sync-full{height:36px;margin-top:6px}
+  .sync-or{margin:8px 0}
+  .sync-mail input{padding:8px 11px;margin-bottom:6px}
+  .sync-actions{margin-top:8px}
+
+  /* 横屏下日历压缩，一屏看到更多行 */
+  #monthCalGrid{gap:4px}
+  #monthCalGrid .cal-cell{height:52px;padding:3px;border-radius:7px}
+  #monthCalGrid .cal-cell .cal-d{font-size:10px}
+  #monthCalGrid .cal-cell .cal-lunar{font-size:8px}
+  #monthCalGrid .cal-cell .goal-mini{font-size:8.5px;line-height:1.2}
+  #moodCalendar .cal-cell{height:44px}
+  .cal-grid{gap:4px}
+}
+
+/* ---------- 窄屏手机竖屏（≤480px）：顶部按钮一行放下，统计两列 ---------- */
+@media(max-width:480px){
+  .top-actions{gap:6px;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr 1.25fr}
+  .chip-btn{padding:8px 6px;font-size:11.5px;border-radius:11px;text-align:center;white-space:nowrap}
+  .greeting h1{font-size:21px}
+  .hero{padding:16px 18px;border-radius:20px}
+  .hero h2{font-size:18px}
+  .hero p{font-size:12px}
+  .hero-sun{width:44px;height:44px;font-size:23px;right:16px;top:12px}
+  .hero-quote{font-size:11px}
+  .g3{grid-template-columns:repeat(2,1fr)}
+  .stat{padding:12px;gap:10px}
+  .stat .s-ico{width:36px;height:36px;font-size:18px;border-radius:11px}
+  .stat .s-num{font-size:19px}
+  .card{padding:16px}
+  .card h2{font-size:15px}
+  .monthly-layout{gap:10px}
+}
+
+
+.portfolio-return{text-decoration:none}
+#record-query{margin:14px 0;width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 13px;font:inherit;color:var(--ink)}
+.record-hit{display:grid;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;margin:6px 0;font:inherit;cursor:pointer}.record-hit span{font-size:12px;color:var(--ink2)}.record-hit:hover{background:var(--peach-soft)}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🧭</div>
+      <div><div class="brand-name">麦芒</div><div class="brand-sub">工作 · 生活 · 成长</div></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-label">📅 日常管理</div>
+      <div class="nav-item" data-view="mood"><span class="nav-ico">💛</span><span>每日心情</span></div>
+      <div class="nav-item active" data-view="today"><span class="nav-ico">🏡</span><span>今日总览</span></div>
+      <div class="nav-item" data-view="daily"><span class="nav-ico">📝</span><span>每日计划</span><span class="nav-badge" id="badgeDaily">0</span></div>
+      <div class="nav-item" data-view="weekly"><span class="nav-ico">🗓️</span><span>每周计划</span></div>
+      <div class="nav-item" data-view="monthly"><span class="nav-ico">📅</span><span>每月计划</span></div>
+      <div class="nav-item" data-view="review"><span class="nav-ico">🌿</span><span>复盘中心</span></div>
+      <div class="nav-item" data-view="inbox"><span class="nav-ico">📥</span><span>收集箱</span><span class="nav-badge" id="badgeInbox">0</span></div>
+      <div class="nav-sep"></div>
+      <div class="nav-label">🌱 成长体系</div>
+      <div class="nav-item" data-view="goal"><span class="nav-ico">🎯</span><span>① 七个人物法</span></div>
+      <div class="nav-item" data-view="habit"><span class="nav-ico">🌱</span><span>② 21天习惯养成</span></div>
+      <div class="nav-item" data-view="skill"><span class="nav-ico">💪</span><span>③ 硬本领 1000 天</span></div>
+      <div class="nav-item" data-view="time"><span class="nav-ico">⏱️</span><span>④ 单点突破法</span></div>
+      <div class="nav-item" data-view="growth-energy"><span class="nav-ico">😴</span><span>⑤ 精力管理</span></div>
+      <div class="nav-item" data-view="io"><span class="nav-ico">🔄</span><span>输入输出系统</span></div>
+      <div class="nav-item" data-view="network"><span class="nav-ico">🤝</span><span>社会资本 10/20/150</span></div>
+      <div class="nav-sep"></div>
+      <div class="nav-label">🧰 工具</div>
+      <div class="nav-item" data-view="energy"><span class="nav-ico">☀️</span><span>能量补给</span></div>
+      <div class="nav-item" data-view="methods"><span class="nav-ico">🧰</span><span>方法速查</span></div>
+      <div class="nav-item" data-view="prompt"><span class="nav-ico">🧠</span><span>助手提示词</span></div>
+      <div class="nav-item" data-view="settings"><span class="nav-ico">⚙️</span><span>设置与备份</span></div>
+      <div class="nav-item" data-view="records"><span class="nav-ico">🔎</span><span>查询记录</span></div>
+      <a class="nav-item portfolio-return" href="../index.html"><span class="nav-ico">↩</span><span>返回作品集</span></a>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="topbar">
+      <div class="greeting"><h1 id="greetTitle">早安呀 ☀️</h1><div class="date" id="dateLine"></div></div>
+      <div class="top-actions">
+        <button class="chip-btn" id="syncBtn" aria-label="查看演示同步说明"><span class="sync-dot"></span>☁️ 同步</button>
+        <button class="chip-btn" onclick="App.exportData()">📤 备份</button>
+        <button class="chip-btn" onclick="document.getElementById('importFile').click()">📥 导入</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="App.importData(event)">
+        <button class="chip-btn primary" onclick="App.quickAdd()">＋ 快速记录</button>
+      </div>
+    </div>
+
+    <!-- MOOD -->
+    <section class="view" id="view-mood">
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><h2><span class="h-ico">💛</span>今天心情怎么样？</h2><span class="muted" id="moodTodayTip"></span></div>
+        <div class="mood-picker" id="moodPicker"></div>
+        <div class="pet-talk" id="moodPetTalk">
+          <div class="pet-avatar" id="moodPetAvatar">🐱</div>
+          <div class="pet-bubble"><div class="pet-name">麦芒小伙伴 · 喵呜</div><div class="pet-text" id="moodPetText">选一个心情，我来陪你说说话～ 🎤</div></div>
+          <button class="pet-replay" onclick="Mood.replay()" title="再听一遍">🔊</button>
+        </div>
+        <div class="voice-choose">
+          <span class="vc-label">🎵 萌宠音色</span>
+          <div class="vc-opts" id="voiceOpts"></div>
+        </div>
+        <div class="mood-input-row">
+          <input type="text" id="moodNote" maxlength="10" placeholder="一句话记录今天（10字以内）…" onkeydown="if(event.key==='Enter')Mood.save()">
+          <button class="btn-add" onclick="Mood.save()">💾 保存</button>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head"><h2><span class="h-ico">📖</span>心情日历</h2>
+          <div class="seg" id="moodCalMode"><button class="on" data-m="month">月历</button><button data-m="year">年历</button></div>
+        </div>
+        <div class="week-nav" id="moodCalNav" style="margin:8px 0 12px">
+          <button onclick="Mood.shift(-1)">‹</button><b id="moodCalLabel" style="min-width:110px;text-align:center"></b><button onclick="Mood.shift(1)">›</button>
+        </div>
+        <div id="moodCalendar"></div>
+        <div class="mood-cal-tip">💡 点日历里的任意一天，可直接在格子里写心情</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2><span class="h-ico">📊</span>心情总结</h2>
+          <div class="seg" id="moodSumMode"><button class="on" data-s="week">近一周</button><button data-s="month">近一月</button><button data-s="year">近一年</button></div>
+        </div>
+        <div id="moodSummary"></div>
+      </div>
+    </section>
+
+    <!-- TODAY -->
+    <section class="view active" id="view-today">
+      <div class="hero">
+        <h2 id="heroTitle">今天也要好好生活呀</h2>
+        <p id="heroSub">把重要的事做好，把喜欢的事留住。你已经在路上了，慢慢来，比较快。</p>
+        <div class="hero-quote">✨ "你的时间流向，决定你的人生走向。" — 萌姐</div>
+        <span class="hero-sun">🌤️</span>
+      </div>
+      <div class="grid g3" style="margin-bottom:18px">
+        <div class="stat"><div class="s-ico peach">🎯</div><div><div class="s-num" id="statToday">0/3</div><div class="s-label">今日 Top 3 完成</div></div></div>
+        <div class="stat"><div class="s-ico mint">✅</div><div><div class="s-num" id="statTasks">0</div><div class="s-label">待办任务</div></div></div>
+        <div class="stat"><div class="s-ico lilac">🔥</div><div><div class="s-num" id="statStreak">0 天</div><div class="s-label">连续打卡</div></div></div>
+      </div>
+      <div class="grid g2">
+        <div class="card quote-card">
+          <div class="q-tag">✨ 今日份阳光</div>
+          <div class="q-text" id="dailyQuote">加载中…</div>
+          <div class="q-from" id="dailyQuoteFrom"></div>
+          <div class="quote-actions">
+            <button class="mini-btn" onclick="Energy.refreshQuote()">🔄 换一句</button>
+            <button class="mini-btn" onclick="App.go('energy')">🌱 更多能量</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2><span class="h-ico">⭐</span>今日 Top 3</h2><span class="muted">只定三件，做完就很棒</span></div>
+          <div id="todayTop3"></div>
+          <button class="mini-btn blue" style="margin-top:12px" onclick="App.go('daily')">去安排今日计划 →</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div class="card-head"><h2><span class="h-ico">🎯</span>进行中的目标</h2><span class="muted">目标 → 节点，一步步推进</span></div>
+        <div id="todayGoals" class="tgoal-grid"></div>
+      </div>
+    </section>
+
+    <!-- DAILY -->
+    <section class="view" id="view-daily">
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head">
+          <h2><span class="h-ico">📝</span>每日计划 · <span id="dailyDateLabel"></span></h2>
+          <div class="daily-head-right">
+            <div class="daily-pet" id="dailyPetAvatar" title="你的效率小伙伴">🐱</div>
+            <div class="daily-pet-say" id="dailyPetSay">今天也要加油呀～</div>
+            <div class="progress-wrap">
+              <svg class="ring" viewBox="0 0 36 36"><path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#EEF2F7" stroke-width="3.6"/><path id="ringPath" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#0EA5A4" stroke-width="3.6" stroke-dasharray="0 100" stroke-linecap="round"/></svg>
+              <div class="ring-info"><div class="big" id="ringText">0%</div><div class="sub">完成度</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="task-toolbar">
+          <div class="seg" id="dailyFilter"><button class="on" data-f="all">全部</button><button data-f="work">工作</button><button data-f="life">生活</button><button data-f="grow">成长</button><button data-f="sport">运动</button></div>
+          <span class="muted" style="margin-left:auto">💡 点 ☆ 设 Top 3 · 点任务标题展开拆解节点 · 拖动进度条更新完成度</span>
+        </div>
+        <div class="add-row" style="align-items:flex-end">
+          <input class="txt" id="dailyInput" placeholder="写下一件要做的事，回车添加…" onkeydown="if(event.key==='Enter')Daily.add()">
+          <label class="field-wrap"><span class="fw-label">分类</span>
+            <select id="dailyDomain">
+              <option value="work">具体工作</option>
+              <option value="work:skill">技能提升</option>
+              <option value="life">生活</option>
+              <option value="grow:read">读书</option>
+              <option value="grow:event">线下活动/培训</option>
+              <option value="grow">其他成长</option>
+              <option value="sport">运动</option>
+            </select>
+          </label>
+          <div class="field-wrap"><span class="fw-label">优先级</span>
+            <div class="prio-picker" id="prioPicker">
+              <button class="on" data-p="high" onclick="App.setPriority('high')"><i class="pd high"></i>高</button>
+              <button data-p="mid" onclick="App.setPriority('mid')"><i class="pd mid"></i>中</button>
+              <button data-p="low" onclick="App.setPriority('low')"><i class="pd low"></i>低</button>
+            </div>
+          </div>
+          <div class="field-wrap"><span class="fw-label">📅 截止日期</span>
+            <button type="button" class="pick-btn" id="dueBtn" onclick="Picker.openDate(this)">今天</button>
+            <input type="hidden" id="dailyDue">
+          </div>
+          <div class="field-wrap"><span class="fw-label">🕐 时间点</span>
+            <button type="button" class="pick-btn" id="timeBtn" onclick="Picker.openTime(this)">未设</button>
+            <input type="hidden" id="dailyTime">
+          </div>
+          <button class="btn-add" onclick="Daily.add()" style="height:40px">添加</button>
+        </div>
+        <div class="task-list" id="dailyList"></div>
+      </div>
+    </section>
+
+    <!-- WEEKLY -->
+    <section class="view" id="view-weekly">
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><h2><span class="h-ico">🗓️</span>本周节奏 · <span id="weekLabel"></span></h2><div class="week-nav"><button onclick="Weekly.shift(-1)">‹</button><button onclick="Weekly.shift(1)">›</button></div></div>
+        <div class="week-strip" id="weekStrip"></div>
+        <div class="hint-bar">💡 上方是本周每日任务的分布；下面是本周最重要的事，点标题可展开「目标 → 节点」拆解。</div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2><span class="h-ico">🎯</span>本周最重要的事情</h2><span class="muted">重要不紧急的事，放进这里</span></div>
+        <div class="add-row"><input class="txt" id="weekInput" placeholder="本周要达成的一件事…" onkeydown="if(event.key==='Enter')Weekly.addGoal()"><button class="btn-add" onclick="Weekly.addGoal()">添加</button></div>
+        <div id="weekGoals" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- MONTHLY -->
+    <section class="view" id="view-monthly">
+      <div class="monthly-layout">
+        <div class="card">
+          <div class="card-head"><h2><span class="h-ico">🗓️</span>目标日历</h2>
+            <div class="week-nav"><button onclick="Monthly.shiftMonth(-1)">‹</button><b id="mCalLabel" style="min-width:96px;text-align:center;font-size:13px"></b><button onclick="Monthly.shiftMonth(1)">›</button></div>
+          </div>
+          <p class="muted" style="margin:-6px 0 12px">点日期格直接写下当天要做的事，一天可多个；点右上角编辑、× 删除。</p>
+          <div class="cal-grid" id="monthCalGrid"></div>
+        </div>
+        <div>
+          <div class="card theme-card" style="margin-bottom:14px">
+            <div class="theme-spark">✨</div>
+            <div class="theme-label">本月主题</div>
+            <div class="theme-view" id="themeView" onclick="Monthly.editTheme()"></div>
+            <div class="theme-edit" id="themeEdit" style="display:none">
+              <input class="txt" id="monthThemeInput" maxlength="12" placeholder="一个词，给这个月定个调…" onkeydown="if(event.key==='Enter')Monthly.saveTheme();if(event.key==='Escape')Monthly.cancelTheme()">
+              <button class="voice-btn" onclick="event.stopPropagation();Voice.start('monthThemeInput')" title="语音输入">🎤</button>
+              <button class="theme-ok" onclick="Monthly.saveTheme()">✓</button>
+            </div>
+            <div class="theme-hint" id="themeHint">点一下，写下这个月想活成的样子</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2><span class="h-ico">🏁</span>本月目标总览</h2><span class="muted" id="monthLabel"></span></div>
+            <div id="monthGoals"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REVIEW（双模板） -->
+    <section class="view" id="view-review">
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><h2><span class="h-ico">🌿</span>复盘中心</h2>
+          <div class="seg" id="reviewFlavor"><button class="on" data-v="light">✨ 轻量版</button><button data-v="meng">📖 萌姐六步版</button></div>
+        </div>
+        <div class="seg" id="reviewTabs" style="margin-top:10px"><button class="on" data-t="day">日复盘</button><button data-t="week">周复盘</button><button data-t="month">月复盘</button><button data-t="year">年复盘</button></div>
+      </div>
+      <div id="reviewForm"></div>
+      <div class="card">
+        <div class="card-head"><h2><span class="h-ico">📖</span>过往复盘</h2><span class="muted">按时间倒序，可展开查看 · 点标题定位</span></div>
+        <div id="reviewSearch" style="margin-bottom:12px"><input type="text" id="reviewKeyword" placeholder="🔍 搜索复盘内容 / 日期…" oninput="Review.renderHistory()" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px;font-family:inherit;background:#FAFCFF;outline:none"></div>
+        <div id="reviewHistory"></div>
+      </div>
+    </section>
+
+    <!-- INBOX -->
+    <section class="view" id="view-inbox">
+      <div class="card">
+        <div class="card-head"><h2><span class="h-ico">📥</span>收集箱</h2><span class="muted">先记下来，再慢慢整理</span></div>
+        <div class="add-row"><input class="txt" id="inboxInput" placeholder="脑子里冒出来的任何事，先丢进来…" onkeydown="if(event.key==='Enter')Inbox.add()"><button class="btn-add" onclick="Inbox.add()">丢进来</button></div>
+        <div id="inboxList" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- GOAL: 七个人物法 -->
+    <section class="view" id="view-goal">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">🎯</span>① 七个人物法 <span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">写 7 个你想成为的人 → 每人 3 条硬本领 → 统计排序取前 3 → 用长期主义精修。</p>
+        <div class="note-box">💡 榜样要真实存在、是你想成为的样子（不是明星偶像），分高/中/低三个等级。硬本领 = 后天可学、让你不可替代的核心竞争力。</div>
+      </div>
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><h2><span class="h-ico">👥</span>我的 7 个榜样</h2><button class="btn-add" onclick="Goal.addPerson()">＋ 加一行</button></div>
+        <div class="person-row" style="font-weight:700;color:var(--ink2);border-bottom:2px solid var(--line)"><span>等级</span><span>榜样人物</span><span>硬本领1</span><span>硬本领2 / 3</span></div>
+        <div id="personList"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2><span class="h-ico">📊</span>硬本领频次统计</h2><button class="mini-btn blue" onclick="Goal.calc()">重新统计</button></div>
+        <div id="freqBox"></div><div id="topSkills" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- SKILL: 硬本领 -->
+    <section class="view" id="view-skill">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">💪</span>② 硬本领修炼（1000 天计划）<span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">从七个人物法选出的前 3 项硬本领，用 1000 天 × 每天固定时段长期精修。</p>
+      </div>
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><h2><span class="h-ico">➕</span>新增修炼计划</h2></div>
+        <div class="add-row">
+          <input class="txt" id="skillName" placeholder="硬本领，如：演讲能力">
+          <input id="skillSlot" placeholder="每天时段，如 6:00-7:00" style="max-width:180px">
+          <input type="date" id="skillStart" style="max-width:150px">
+          <button class="btn-add" onclick="Skill.add()">添加</button>
+        </div>
+      </div>
+      <div id="skillList"></div>
+    </section>
+
+    <!-- TIME: 单点突破 -->
+    <section class="view" id="view-time">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">⏱️</span>③ 单点突破法（一页纸）<span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">计划 → 实施 → 总结 → 评估 → 再计划。对比计划与实际，找出哪里没按计划走、为什么。</p>
+      </div>
+      <div class="card" style="margin-bottom:18px">
+        <div class="card-head"><h2><span class="h-ico">🌅</span>今日三件事（头晚写下）</h2><span class="muted" id="todayLabel"></span></div>
+        <div class="add-row">
+          <input class="txt" id="taskInput" placeholder="今天必须完成的一件事…" onkeydown="if(event.key==='Enter')Time.addTask()">
+          <select id="taskQuad"><option value="q2">重要不紧急</option><option value="q1">重要且紧急</option><option value="q3">紧急不重要</option><option value="q4">都不重要</option></select>
+          <button class="btn-add" onclick="Time.addTask()">添加</button>
+        </div>
+        <div class="list" id="taskList"></div>
+        <div class="note-box">📌 三件事原则：每天最多 3 件必做。重要不紧急的事每天至少留 3 小时。日程只排 60%，留 40% 机动。</div>
+      </div>
+      <div class="card">
+        <h2><span class="h-ico">📋</span>今日单点突破记录</h2>
+        <p class="sub">左半页是上面的三件事（计划），右半页记实际，做异动分析。</p>
+        <div class="review-grid">
+          <div class="review-block" style="margin:0"><h3>📝 右半页 · 实际 / 异动</h3><textarea id="singleActual" placeholder="实际怎么做的？哪里和计划不符（异动）？为什么？"></textarea></div>
+          <div class="review-block" style="margin:0"><h3>🔧 评估 / 再计划</h3><textarea id="singleEval" placeholder="完成程度如何？明天怎么升级计划？"></textarea></div>
+        </div>
+        <button class="mini-btn blue" style="margin-top:12px" onclick="Time.saveSingle()">💾 保存今日记录</button>
+        <div id="singleSaved" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- GROWTH ENERGY: 精力管理 -->
+    <section class="view" id="view-growth-energy">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">😴</span>④ 精力管理 <span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">体能、情绪、专注力是底层资源。充足睡眠 + 规律运动 + 留白休息，才撑得起长期主义。</p>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h2><span class="h-ico">⏰</span>作息打卡</h2>
+          <p class="sub">"早起"从"早睡"开始，先让身体听懂你的语言。</p>
+          <div class="add-row"><label>今天早起：<input type="time" id="wakeTime" value="06:00" style="max-width:120px"></label><label>昨晚入睡：<input type="time" id="sleepTime" value="23:00" style="max-width:120px"></label></div>
+          <div class="add-row"><textarea id="energyNote" placeholder="今天的精力状态如何？什么让你充电/耗电？"></textarea></div>
+          <button class="mini-btn blue" onclick="GrowthEnergy.save()">💾 记录今日精力</button>
+          <div id="energySaved" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h2><span class="h-ico">⚡</span>精力法则速查</h2>
+          <div class="step-row"><span class="step-num">1</span><div class="step-con"><b>自虐模式有边界</b><p>远离舒适区，但达到目标后的庆祝调剂是唯一舒适地带。</p></div></div>
+          <div class="step-row"><span class="step-num">2</span><div class="step-con"><b>五步自我激励</b><p>情绪管理（336呼吸法）→ 修正时间安排有休息期 → 找人格榜样。</p></div></div>
+          <div class="step-row"><span class="step-num">3</span><div class="step-con"><b>21天成习惯</b><p>先做 21 天；奖赏分明；告诉朋友监督；至少 3 次机会。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IO -->
+    <section class="view" id="view-io">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">🔄</span>输入输出系统 + 学习五环 <span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">知识只有输出才会变成生产力。输入四类 → 五环学习 → 输出三类，缺一环不算闭环。</p>
+      </div>
+      <div class="grid g3" style="align-items:stretch;margin-bottom:18px">
+        <div class="io-col in"><h3>📥 输入系统</h3><div id="ioIn"></div><button class="mini-btn" onclick="IO.add('in')" style="margin-top:8px">＋ 记一条</button></div>
+        <div class="io-col" style="background:#fff"><h3 style="color:var(--peach)">🧠 学习五环</h3>
+          <div class="io-item"><b>学</b> — 预习提问·实时笔记·复习</div>
+          <div class="io-item"><b>思</b> — 总结内化·融合旧知识</div>
+          <div class="io-item"><b>做</b> — 学到马上用</div>
+          <div class="io-item"><b>教</b> — 讲给别人听</div>
+          <div class="io-item"><b>赢</b> — 评价结果·闭环</div>
+        </div>
+        <div class="io-col out"><h3>📤 输出系统</h3><div id="ioOut"></div><button class="mini-btn" onclick="IO.add('out')" style="margin-top:8px">＋ 记一条</button></div>
+      </div>
+      <div class="card">
+        <h2><span class="h-ico">📝</span>读书笔记（康奈尔法）</h2>
+        <p class="sub">记金句、复述目录、做思维导图；事实 / 解释 / 行动三栏。</p>
+        <div class="add-row"><input class="txt" id="bookName" placeholder="书名"><input id="bookQuote" placeholder="一句金句" style="max-width:260px"><button class="btn-add" onclick="IO.addBook()">添加</button></div>
+        <div id="bookList"></div>
+      </div>
+    </section>
+
+    <!-- NETWORK -->
+    <section class="view" id="view-network">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">🤝</span>社会资本 · 10/20/150 法则 <span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">10 至亲 ｜ 20 与今年两个目标相关的人 ｜ 150 一辈子要维系的关系。原则：真诚 + 换位思考。</p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2><span class="h-ico">👤</span>我的人脉记录</h2><button class="btn-add" onclick="Net.add()">＋ 添加</button></div>
+        <div class="add-row">
+          <input class="txt" id="netName" placeholder="姓名">
+          <select id="netTier"><option value="10">10 至亲</option><option value="20" selected>20 目标相关</option><option value="150">150 维系</option></select>
+          <input id="netNote" placeholder="喜好 / 最近交流 / 愿望" style="max-width:260px">
+        </div>
+        <table class="table"><thead><tr><th>姓名</th><th>分层</th><th>记录</th><th></th></tr></thead><tbody id="netList"></tbody></table>
+      </div>
+    </section>
+
+    <!-- HABIT 21天习惯 -->
+    <section class="view" id="view-habit">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">🌱</span>21 天习惯养成 <span class="badge-tag">萌姐方法</span></h2>
+        <p class="sub">一个习惯坚持 21 天，就会长进你的生活里。早起可以从「早睡」开始——记录每天入睡和起床时间，看着格子一个个亮起来。</p>
+        <div class="note-box">💡 原理：21 天成习惯；先做 21 天、奖赏分明、告诉朋友监督、至少给自己 3 次机会。断点也没关系，接着打卡就好。</div>
+        <div class="add-row" style="margin-top:14px">
+          <input class="txt" id="habitName" placeholder="要养成的习惯，如：早起 / 跑步 / 读书…" onkeydown="if(event.key==='Enter')Habit.add()">
+          <select id="habitCategory" style="max-width:130px"><option value="sleep">作息（记录睡/起时间）</option><option value="normal">普通打卡</option></select>
+          <select id="habitDays" style="max-width:96px"><option value="21">21 天</option><option value="30">30 天</option><option value="66">66 天</option><option value="100">100 天</option></select>
+          <button class="btn-add" onclick="Habit.add()">开启挑战</button>
+        </div>
+      </div>
+      <div id="habitList"></div>
+    </section>
+
+    <!-- ENERGY 补给 -->
+    <section class="view" id="view-energy">
+      <div class="card energy-card">
+        <div class="card-head"><h2><span class="h-ico">🌤️</span>今日一句</h2><span class="muted">每天一点正能量，不多不少</span></div>
+        <div class="energy-quote" id="energyOne">…</div>
+        <div class="quote-actions" style="justify-content:center">
+          <button class="mini-btn blue" onclick="Energy.next()">🔄 换一句</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODS 速查 -->
+    <section class="view" id="view-methods">
+      <div class="card">
+        <h2><span class="h-ico">🧰</span>方法速查</h2>
+        <p class="sub">点开任意方法看完整说明和用法 —— 日常管理 + 效率体系的方法都在这里。</p>
+        <div class="grid g2" id="methodGrid"></div>
+      </div>
+    </section>
+
+    <!-- PROMPT -->
+    <section class="view" id="view-prompt">
+      <div class="card" style="margin-bottom:18px">
+        <h2><span class="h-ico">🧠</span>助手提示词（合一版）</h2>
+        <p class="muted" style="margin:8px 0 16px">这是「麦芒」的完整大脑——日常管理 + 萌姐效率体系。复制到任意 AI 助手的自定义指令，或粘进飞书智能体「任务指令」框，它就成了你的专属助手。</p>
+        <div class="quote-actions">
+          <button class="mini-btn blue" onclick="Prompt.show('full')">查看完整提示词</button>
+          <button class="mini-btn blue" onclick="Prompt.show('feishu')">飞书智能体版</button>
+          <button class="mini-btn blue" onclick="Prompt.download()">⬇️ 下载 .md</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span class="h-ico">🔗</span>关于飞书联动</h2>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.9;margin-top:10px">
+          <p>✅ <b>现在就能用</b>：工作台数据存在浏览器本地，打开即用。上面的提示词可直接粘到飞书智能体，让 AI 帮你拆解、提醒、复盘、做成长规划。</p>
+          <p>🔜 <b>进阶联动</b>：把数据同步到飞书多维表格做早晚报推送与日历同步，需要你授权飞书开放平台后再接。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="grid g2">
+        <div class="card" style="grid-column:1/-1">
+          <h2><span class="h-ico">⏰</span>每日提醒设置</h2>
+          <p class="muted" style="margin:8px 0 16px">开启后到点会在电脑/手机弹通知，页面需保持打开（或后台）。可分别设早报和晚报时间。</p>
+          <div class="remind-row"><label class="switch-wrap"><input type="checkbox" id="remindEnabled" onchange="Reminder.save()"> <span class="switch"></span> 开启每日提醒</label></div>
+          <div class="remind-grid">
+            <div class="remind-field"><span>🌅 晨间提醒（看今日计划）</span><input type="time" id="remindMorning" value="08:30" onchange="Reminder.save()"></div>
+            <div class="remind-field"><span>🌙 晚间提醒（做今日复盘）</span><input type="time" id="remindEvening" value="21:30" onchange="Reminder.save()"></div>
+          </div>
+          <div class="quote-actions">
+            <button class="mini-btn blue" onclick="Reminder.requestPermission()">🔔 开启通知权限</button>
+            <button class="mini-btn blue" onclick="Reminder.test()">🧪 测试提醒</button>
+          </div>
+          <div class="hint-bar" id="permStatus">通知状态：未授权</div>
+        </div>
+        <div class="card">
+          <h2><span class="h-ico">📤</span>备份与恢复</h2>
+          <p class="muted" style="margin:10px 0 16px">演示记录保存在当前标签页，刷新后仍可继续。可以导出示例备份，再在演示中恢复。</p>
+          <div class="quote-actions"><button class="mini-btn blue" onclick="App.exportData()">导出备份文件</button><button class="mini-btn blue" onclick="document.getElementById('importFile').click()">从文件恢复</button></div>
+        </div>
+        <div class="card">
+          <h2><span class="h-ico">🧹</span>数据管理</h2>
+          <p class="muted" style="margin:10px 0 16px">重置会清空所有任务、目标与复盘，请谨慎操作。</p>
+          <div class="quote-actions"><button class="mini-btn" style="border-color:#F5C4C4;color:#C96A6A" onclick="App.resetAll()">清空全部数据</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="view-records"><div class="card">
+      <h2><span class="h-ico">🔎</span>查询记录</h2>
+      <input type="search" id="record-query" aria-label="搜索目标、节点、复盘或方法" placeholder="搜索目标、节点、复盘或方法，如「访谈」">
+      <div id="record-results" aria-live="polite"></div></div></section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)App.closeModal()"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/workbench/lunar.js"></script>
+<script src="../assets/workbench/data.js"></script>
+<script src="../assets/workbench/app.js"></script>
+<script src="../assets/workbench-demo.js"></script>
+</body>
+</html>
+

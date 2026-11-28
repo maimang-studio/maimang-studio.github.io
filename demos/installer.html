@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>KoDai安装助手 · 麦芒的产品手记</title>
+  <title>Codex 安装助手 · 麦芒的产品手记</title>
   <style>
     :root { --green:#00704a; --deep:#054d37; --mint:#eef7f1; --amber:#89540c; --line:#dae3dd; --ink:#182d23; --muted:#526259; }
     * { box-sizing:border-box; }
@@ -72,14 +72,16 @@
     .embedded body { min-height:0; padding:0; background:white; }
     .embedded .window { border:0; border-radius:0; box-shadow:none; max-width:none; }
     @media(prefers-reduced-motion:no-preference) { progress::-webkit-progress-value { transition:width .22s ease; } }
-  </style>
+  .case-notes{max-width:1160px;margin:20px auto 0;border:1px solid var(--line);border-radius:12px;background:white;padding:clamp(18px,3vw,32px);font-size:15px}
+.case-notes>section+section{border-top:1px solid var(--line);margin-top:24px;padding-top:22px}.case-notes h2{font-size:22px;color:var(--deep)}.case-notes h3{font-size:16px;margin-top:16px}.case-notes p{margin:8px 0;max-width:82ch;line-height:1.8}.case-notes ol{padding-left:1.5em}.case-notes li{margin:6px 0}.manual-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.manual-head a{color:var(--deep)}
+</style>
 </head>
 <body>
-<nav class="demo-nav" aria-label="作品集导航"><a href="../portfolio/index.html">← 返回作品集</a><a href="../guides/installer.html">操作文档</a><a href="../projects/installer.html">查看案例说明</a></nav>
+<nav class="demo-nav" aria-label="作品集导航"><a href="../portfolio/index.html">返回作品集</a></nav>
 <div class="window">
   <header>
     <span class="appicon" aria-hidden="true">&gt;_</span>
-    <div><h1>KoDai安装助手</h1><p>Windows 八步安装工作台</p></div>
+    <div><h1>Codex 安装助手</h1><p>Windows 八步安装工作台</p></div>
     <p class="notice">脱敏交互演示。安装、登录与授权均在示例环境中模拟。</p>
   </header>
   <main>
@@ -103,6 +105,19 @@
     <noscript>请启用 JavaScript 以操作安装工作台。</noscript>
   </main>
 </div>
+<article class="case-notes" id="case-notes"><section><h2>案例说明</h2><p>同事第一次安装 Codex 时，往往要在操作文档和人工协助之间来回切换。我把配置、检测、安装和授权整理成八步工作台，让每一步都能看到当前状态，遇到故障也能从出错处继续。</p><p>根据使用反馈累计迭代 24 版，首次安装用时从约 4 小时缩短到约半小时。我把常见问题整理为操作速查，并面向 200+ 位同事开展 AI 工具培训。</p></section>
+<section id="operation"><div class="manual-head"><h2>操作文档</h2><a href="../guides/codex-guide.pdf" download>下载 PDF</a></div><section><h3>首次使用</h3><p>在实际部署中，先核对系统版本和软件安装权限，完整解压受信任的安装包。Windows 从启动入口进入八步工作台；Mac 从对应启动入口进入步骤选择。登录、验证码、支付和第三方授权由使用者本人办理。体验公开演示时，可以直接选择示例状态。</p></section>
+<section><h3>按进度完成八步</h3><ol>
+<li><strong>准备连接配置。</strong>确认所需的网络条件已就绪。演示提供内置的示例配置。</li>
+<li><strong>检查连接工具。</strong>确认客户端已启动，再进入连接测试。</li>
+<li><strong>验证连接。</strong>完成配置后运行检测，确认应用能够连接。若检测失败，先修复当前步骤。</li>
+<li><strong>确认登录。</strong>由本人登录并返回助手，确认会话状态。</li>
+<li><strong>核对账号权益。</strong>按实际使用需求确认可用权限，公开演示可直接选择示例权益。</li>
+<li><strong>启动桌面应用。</strong>安装后打开应用，回到助手重新检测。自动安装失败时可通过官方渠道完成后复查。</li>
+<li><strong>按需配置技能。</strong>选择需要的技能，加载后验证能否调用。实际通用版可跳过这项；演示可练习完整八步。</li>
+<li><strong>连接协作工具。</strong>分别确认客户端可用、本人完成授权。最后执行「一键检查」核对结果。</li></ol></section>
+<section><h3>卡住时怎么继续</h3><p><strong>中断或重开。</strong>实际助手中先点「重新检测」，再用「开始 / 继续安装」定位首个待办项。浏览器演示的「辅助工具」提供全新设备、已有进度和连接故障样例。</p><p><strong>连接失败。</strong>看清报错所在行，先确认客户端是否运行，再执行「一键修复」并复查。已通过的步骤可以保留。</p><p><strong>已安装却无法使用。</strong>分别检查应用启动、技能加载和本人授权状态。重新打开应用后再次检测，通过「辅助工具」查看操作日志。</p></section>
+<section><h3>培训与问题反馈</h3><p>培训时先演示顺利完成的路径，再请同事载入故障样例，练习定位、修复和查看日志。反馈时记录系统、助手版本、步骤编号、已尝试的动作和脱敏错误提示。账号、密码、验证码及个人连接配置均应从截图和日志中移除。</p></section></section></article>
 <dialog id="popup" aria-labelledby="dialog-title">
   <div class="dialog-head"><h2 id="dialog-title"></h2><button id="close" class="close" aria-label="关闭">×</button></div>
   <p id="detail"></p><div id="actions"></div>

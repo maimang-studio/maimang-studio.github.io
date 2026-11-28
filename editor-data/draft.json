@@ -5,7 +5,7 @@
   "projects": [
     {
       "id": "installer",
-      "title": "KoDai安装助手",
+      "title": "Codex 安装助手",
       "summary": "把分散的安装指引整理成八步工作台，让同事能自己检查环境、继续安装和定位故障。",
       "intro": "我把依赖文档和人工协助的安装过程拆成八步，加入环境检测、进度记录和异常修复，并用同事的反馈迭代了 24 版。",
       "cover": "/editor-media/installer-workbench.png"
@@ -13,9 +13,9 @@
     {
       "id": "cup-rack",
       "title": "磁吸式模块化杯架",
-      "summary": "从 20 家门店走访和 201 份问卷出发，将杯盖盒、吸管盒与抽屉底座拆成可独立摆放、四角磁吸组合的模块。",
-      "intro": "相同的杯架放到不同吧台，有的格子装不下高峰期的杯盖，有的又挤占操作空间。我先比较整体式改良与模块化设计，最后选择能按物料种类和用量增减的磁吸模块。",
-      "cover": "/editor-media/magnetic-lid.webp"
+      "summary": "上层放杯盖或吸管，下层抽屉收纳备用物料。两层通过四角磁吸定位，可按吧台空间分开摆放或叠放。",
+      "intro": "上层放杯盖或吸管，下层抽屉收纳备用物料。两层通过四角磁吸定位，可按吧台空间分开摆放或叠放。",
+      "cover": "/editor-media/rack-original-pair.webp"
     },
     {
       "id": "life-assistant",

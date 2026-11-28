@@ -5,24 +5,24 @@
   "projects": [
     {
       "id": "installer",
-      "title": "KoDai安装助手",
+      "title": "Codex 安装助手",
       "summary": "把分散的安装指引整理成八步工作台，让同事能自己检查环境、继续安装和定位故障。",
       "intro": "我把依赖文档和人工协助的安装过程拆成八步，加入环境检测、进度记录和异常修复，并用同事的反馈迭代了 24 版。",
-      "cover": "/assets/covers/eb02a50a6d7a49d43cde94a881773832cf2e34a68958413173dc59ba0da9901e.png"
+      "cover": "/assets/covers/e52ea2c91a5963984be1e8f94ed0221bb2665c28799a95b2d8623bfa0e117326.png"
     },
     {
       "id": "cup-rack",
       "title": "磁吸式模块化杯架",
-      "summary": "从 20 家门店走访和 201 份问卷出发，将杯盖盒、吸管盒与抽屉底座拆成可独立摆放、四角磁吸组合的模块。",
-      "intro": "相同的杯架放到不同吧台，有的格子装不下高峰期的杯盖，有的又挤占操作空间。我先比较整体式改良与模块化设计，最后选择能按物料种类和用量增减的磁吸模块。",
-      "cover": "/assets/covers/ec7edeb729d5c96c2a563af71c3b964f06acc3c69e23bc7ef3ec50a415d6cc83.webp"
+      "summary": "上层放杯盖或吸管，下层抽屉收纳备用物料。两层通过四角磁吸定位，可按吧台空间分开摆放或叠放。",
+      "intro": "上层放杯盖或吸管，下层抽屉收纳备用物料。两层通过四角磁吸定位，可按吧台空间分开摆放或叠放。",
+      "cover": "/assets/covers/efef7d07948a17cc8fa6bf2607f177bde45551a5ece3cee5af55b00ec844b30d.webp"
     },
     {
       "id": "life-assistant",
       "title": "个人效率工作台",
       "summary": "把目标拆成任务，再拆到有日期和时间的节点。查询今天的下一步，勾选节点即可更新目标进度。",
       "intro": "我自己设计并每天使用这款个人生活助手。以前的清单告诉我还有多少事没做，却很少告诉我此刻该做哪一步。我把目标拆到有日期、有时间、能勾选的节点，打开工作台就能开始。",
-      "cover": "/assets/covers/3d4a61aed8d5f783608c12e9f3206e688ff0c8d97e12dffeb84f0742dc36d678.webp"
+      "cover": "/assets/covers/bb05d2de73ff41f581ae018a887bdb8359d645ab297068cc3ce9ec9a1bbf32a8.webp"
     }
   ]
 }

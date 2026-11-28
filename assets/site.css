@@ -48,3 +48,8 @@
   .guide .sections section {padding:8pt 0}.guide p,.guide li {font-size:10pt;line-height:1.55}
   .guide li {break-inside:avoid}.guide .sections section:nth-child(3){break-before:page}
 }
+
+.rack-case{max-width:1040px;padding-block:36px 64px}.rack-case .casehead{margin:16px 0 26px;padding:0}.rack-case .casehead h1{margin:0 0 10px}.rack-case .casehead p{max-width:54em}.rack-case h2{font-size:clamp(1.25rem,2.4vw,1.75rem);margin:24px 0 12px}.rack-drawings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}.rack-drawings figure{margin:0;border:1px solid #d6ded6;border-radius:8px;overflow:hidden}.rack-drawings img{width:100%;height:clamp(180px,26vw,305px);object-fit:contain;background:white}.rack-drawings figcaption{padding:10px 14px}
+@media(max-width:550px){.rack-case{padding-block:18px 38px}.rack-drawings{grid-template-columns:1fr}.rack-drawings img{height:auto}.rack-case .casehead{margin:12px 0}.rack-case h2{margin-top:20px}}
+
+.herofigure img[src*="rack-original-pair"]{height:auto;aspect-ratio:2624/1199;object-fit:contain;background:white}.home .herofigure a:hover img[src*="rack-original-pair"]{transform:none}
