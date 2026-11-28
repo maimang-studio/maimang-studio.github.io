@@ -39,6 +39,7 @@
 .guide .sections {max-width:52rem}
 .guide li {margin:.4em 0}
 .casegrid aside nav {flex-wrap:wrap}
+@media(min-width:1050px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print {
   @page {size:A4;margin:17mm}
   body:has(.guide) header,body:has(.guide) footer,.guide .crumb,.guide .actions,.guide>.textlink,.guide .eyebrow {display:none}

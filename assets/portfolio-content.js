@@ -20,8 +20,8 @@
   }
   function card(project, type, featured) {
     const link = element('a', 'project ' + (featured ? 'featured' : 'compact'));
-    const opensWorkbench = project.id === 'installer';
-    link.href = opensWorkbench ? url('demos/installer.html') : caseUrl(project.id);
+    const opensWorkbench = ['installer','life-assistant'].includes(project.id);
+    link.href = opensWorkbench ? url('demos/' + project.id + '.html') : caseUrl(project.id);
     link.dataset.group = type.group;
     const art = element('div', featured ? 'cardart' : 'listicon');
     const path = project.cover;
@@ -30,7 +30,7 @@
       const image = element('img');
       image.alt = project.title + '封面';
       image.src = new URL(prefix.slice(1) + encodeURIComponent(path.slice(prefix.length)), source).href + stamp;
-      image.className = project.id === 'installer' ? 'cover-contain' : 'cover-photo';
+      image.className = opensWorkbench ? 'cover-contain' : 'cover-photo';
       art.append(image);
     } else {
       art.classList.add('project-symbol');
@@ -40,7 +40,7 @@
     const body = element('div', 'cardbody');
     const meta = element('div', 'meta');
     meta.append(element('span','',groups[Number(type.group)]));
-    if (opensWorkbench) meta.append(element('span','reach','覆盖 200+ 位同事使用与培训'));
+    if (project.id === 'installer') meta.append(element('span','reach','覆盖 200+ 位同事使用与培训'));
     body.append(meta, element('h3','',project.title), element('p','',project.summary));
     link.append(art, body, element('span','detailhint',opensWorkbench ? '打开交互演示' : '查看案例'));
     return link;
@@ -62,8 +62,7 @@
     replaceText('.catalog-intro', data.catalogIntro);
     const cards = document.querySelector('.cards');
     if (cards) {
-      const shown = home ? projects.slice(0, 2) : projects;
-      cards.replaceChildren(...shown.map((p,i) => card(p,types[p.id],i < 2)));
+      cards.replaceChildren(...projects.map(p => card(p,types[p.id],true)));
       if (document.querySelector('[data-filter]')) filterProjects();
     }
     const id = location.pathname.split('/').pop().replace(/\.html$/, '');

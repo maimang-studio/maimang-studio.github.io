@@ -6,5 +6,9 @@
   "cup-rack": {
     "group": "3",
     "icon": "▦"
+  },
+  "life-assistant": {
+    "group": "1",
+    "icon": "☀"
   }
 }
