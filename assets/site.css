@@ -54,3 +54,4 @@
 
 .herofigure img[src*="rack-original-pair"]{height:auto;aspect-ratio:2624/1199;object-fit:contain;background:white}.home .herofigure a:hover img[src*="rack-original-pair"]{transform:none}
 @media(max-width:680px){.herofigure .caption{flex-wrap:wrap;gap:8px}.herofigure .caption>span:first-child{flex-basis:100%}.herofigure .caplink{white-space:nowrap}}
+@media(max-width:360px){.herotext h1{font-size:2.5rem}}
