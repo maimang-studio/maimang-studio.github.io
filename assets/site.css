@@ -271,7 +271,7 @@ h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.
   box-shadow: var(--window-shadow);
 }
 .work-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
-.work-question { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+.work-title { font-size: 1rem; font-weight: 700; line-height: 1.5; }
 .cardart {
   flex: none;
   height: 240px;
@@ -288,9 +288,8 @@ h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.
 .meta > span { padding: 3px 8px; border: 1px solid #d5dcef; border-radius: 7px; background: #f5f7fe; line-height: 1.6; }
 .meta > span:first-child { border-color: var(--ink); background: #def59d; color: var(--ink); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-2deg); }
 .meta .reach { padding: 0; border: 0; background: transparent; color: var(--text); }
-.cardbody h3 { margin: 14px 0 10px; font-size: 1.25rem; font-weight: 800; line-height: 1.5; letter-spacing: -.035em; }
 .cardbody p, .skillrows p, .sections p, .demo > p { color: var(--text); line-height: 1.9; }
-.cardbody p { font-size: .875rem; }
+.cardbody p { margin-top: 14px; font-size: .875rem; }
 .detailhint { align-self: flex-start; margin-top: 3px; padding: 7px 12px; border-radius: 999px; background: #edf1ff; color: var(--blue-deep); font-size: .875rem; font-weight: 600; }
 .status, .ready { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--blue-soft); color: var(--blue-deep); }
 .compact { display: flex; align-items: center; gap: 18px; grid-column: 1/-1; padding: 20px; border: var(--window-border); border-radius: var(--window-radius); }
@@ -307,7 +306,6 @@ h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.
 .catalog .cardart { grid-column: 1; grid-row: 2 / 4; height: 280px; }
 .catalog .cardbody { grid-column: 2; padding: 4px 0 14px; }
 .catalog .detailhint { grid-column: 2; justify-self: start; }
-.catalog .project h3 { font-size: 1.5rem; }
 
 /* About */
 .practice { padding-block: 70px; border-block: 1px solid #e1edf9; background: linear-gradient(120deg, #edf6ff, #f1faf7 72%, #fff8ed); }
@@ -452,7 +450,8 @@ h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.
   .hello-label { font-size: .75rem; }
   #hello-note { right: -1px; top: calc(100% + 9px); width: 205px; padding: 9px 12px; font-size: .8rem; }
   .play-toolbar h2 { font-size: .9rem; }
-  .play-choices { gap: 6px; margin-block: 13px; }
+  .play-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-block: 13px; }
+  .play-choices button:last-child { grid-column: 1 / -1; }
   .play-choices button { font-size: .78rem; padding-inline: 4px; }
   .hero-solution { font-size: .84rem; }
   .title-cutout { border-radius: 9px 3px 8px 4px; }
@@ -470,10 +469,8 @@ h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 800; line-height: 1.
   .catalog .project { display: flex; }
   .cardart, .catalog .cardart { height: 212px; padding: 8px; border-radius: 11px; }
   .cardbody, .catalog .cardbody { padding: 17px 0 13px; }
-  .catalog .project h3 { font-size: 1.24rem; }
   .work-toolbar { margin-bottom: 13px; }
-  .work-question { font-size: .9rem; }
-  .cardbody h3 { font-size: 1.24rem; }
+  .work-title { font-size: .9rem; }
   .practice { padding-block: 40px; }
   .practicegrid { gap: 25px; }
   .about-lead { margin-top: 14px; font-size: .96rem; }

@@ -4,12 +4,6 @@
   const source = draft ? new URL('https://raw.githubusercontent.com/maimang-studio/maimang-studio.github.io/main/') : root;
   const stamp = draft ? '?t=' + Date.now() : '';
   const groups = ['企业内部流程优化','AI 应用开发','AI 电商创作','产品设计创新'];
-  const projectQuestions = {
-    'english-island': '英语也能玩',
-    installer: '安装太复杂',
-    'cup-rack': '空间不够用',
-    'life-assistant': '目标太大了'
-  };
   const url = path => new URL(path, root).href;
   function element(tag, cls, text) {
     const node = document.createElement(tag);
@@ -26,7 +20,7 @@
   }
   function renderHero(projects, types) {
     const figure = document.querySelector('.herofigure');
-    const choices = [...document.querySelectorAll('[data-preview]')];
+    const choices = [...document.querySelectorAll('button[data-preview]')];
     const image = figure.querySelector('img');
     const link = figure.querySelector('a');
     function select(id) {
@@ -49,7 +43,7 @@
       for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.preview === id));
     }
     for (const button of choices) {
-      button.textContent = projectQuestions[button.dataset.preview];
+      button.textContent = projects.find(project => project.id === button.dataset.preview).title;
       button.addEventListener('click', () => select(button.dataset.preview));
     }
     select('english-island');
@@ -63,7 +57,7 @@
     const dots = element('span', 'play-dots');
     dots.setAttribute('aria-hidden', 'true');
     dots.append(element('i'), element('i'), element('i'));
-    toolbar.append(element('span', 'work-question', projectQuestions[project.id]), dots);
+    toolbar.append(element('h3', 'work-title', project.title), dots);
     const art = element('div', featured ? 'cardart' : 'listicon');
     const path = project.cover;
     const prefix = draft ? '/editor-media/' : '/assets/covers/';
@@ -84,7 +78,7 @@
     if (project.id === 'cup-rack') meta.append(element('span','','AI 文生图'));
     if (project.id === 'english-island') meta.append(element('span','','少儿英语 · 养成陪伴'));
     if (project.id === 'installer') meta.append(element('span','reach','覆盖 200+ 位同事使用与培训'));
-    body.append(meta, element('h3','',project.title), element('p','',project.summary));
+    body.append(meta, element('p','',project.summary));
     link.append(toolbar, art, body, element('span','detailhint',type.action || (opensWorkbench ? '打开交互演示' : '查看设计图')));
     return link;
   }
