@@ -18,6 +18,33 @@
   function caseUrl(id) {
     return url('projects/' + id + '.html') + (draft ? '?preview=draft' : '');
   }
+  function renderHero(projects, types) {
+    const figure = document.querySelector('.herofigure');
+    const choices = [...document.querySelectorAll('[data-preview]')];
+    const image = figure.querySelector('img');
+    const link = figure.querySelector('a');
+    function select(id) {
+      const project = projects.find(p => p.id === id);
+      const opensWorkbench = ['installer', 'life-assistant'].includes(id);
+      const prefix = draft ? '/editor-media/' : '/assets/covers/';
+      const hasCover = typeof project.cover === 'string' && project.cover.startsWith(prefix) && !project.cover.slice(prefix.length).match(/[/\\]/);
+      image.hidden = !hasCover;
+      if (hasCover) {
+        image.src = new URL(project.cover.slice(1), source).href + stamp;
+      }
+      image.alt = id === 'cup-rack' ? '杯盖收纳盒和抽屉底座的两张原设计图' : project.title + '界面预览';
+      link.href = opensWorkbench ? url('demos/' + id + '.html') : caseUrl(id);
+      link.setAttribute('aria-label', '打开' + project.title);
+      figure.dataset.preview = id;
+      replaceText('.herofigure .caption strong', project.title);
+      replaceText('.herofigure .caption small', groups[Number(types[id].group)] + (id === 'cup-rack' ? ' · AI 文生图' : ''));
+      replaceText('.herofigure .caplink', opensWorkbench ? '打开交互演示' : '查看设计图');
+      replaceText('.hero-solution', project.summary);
+      for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.preview === id));
+    }
+    for (const button of choices) button.addEventListener('click', () => select(button.dataset.preview));
+    select('cup-rack');
+  }
   function card(project, type, featured) {
     const link = element('a', 'project ' + (featured ? 'featured' : 'compact'));
     const opensWorkbench = ['installer','life-assistant'].includes(project.id);
@@ -55,9 +82,7 @@
     const home = document.body.classList.contains('home');
     if (home) {
       replaceText('.herotext .intro', data.homeIntro);
-      const hero = projects.find(p => p.id === 'cup-rack');
-      replaceText('.herofigure .caption strong', hero.title);
-      document.querySelector('.herofigure a')?.setAttribute('aria-label', '查看' + hero.title + '案例');
+      renderHero(projects, types);
     }
     replaceText('#catalog-title', data.catalogTitle);
     replaceText('.catalog-intro', data.catalogIntro);

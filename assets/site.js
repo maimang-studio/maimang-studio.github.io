@@ -64,3 +64,28 @@ if (body) {
   }
   render('start');
 }
+
+// A greeting works with a tap or keyboard. Pointer movement only adds expression.
+const helloButton = document.querySelector('.hello-button');
+if (helloButton) {
+  const note = document.getElementById('hello-note');
+  const hero = document.querySelector('.hero');
+  const eyes = helloButton.querySelector('.buddy-eyes');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  helloButton.addEventListener('click', () => {
+    const open = helloButton.getAttribute('aria-expanded') !== 'true';
+    helloButton.setAttribute('aria-expanded', String(open));
+    helloButton.classList.toggle('is-happy', open);
+    note.hidden = !open;
+  });
+  hero.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || reducedMotion.matches) return;
+    const rect = helloButton.getBoundingClientRect();
+    const x = Math.max(-4, Math.min(4, (event.clientX - rect.x - rect.width / 2) / 45));
+    const y = Math.max(-3, Math.min(3, (event.clientY - rect.y - rect.height / 2) / 45));
+    eyes.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  });
+  const resetEyes = () => { eyes.style.transform = ''; };
+  hero.addEventListener('pointerleave', resetEyes);
+  reducedMotion.addEventListener('change', resetEyes);
+}
