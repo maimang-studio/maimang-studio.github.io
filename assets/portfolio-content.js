@@ -5,6 +5,7 @@
   const stamp = draft ? '?t=' + Date.now() : '';
   const groups = ['企业内部流程优化','AI 应用开发','AI 电商创作','产品设计创新'];
   const projectQuestions = {
+    'english-island': '英语也能玩',
     installer: '安装太复杂',
     'cup-rack': '空间不够用',
     'life-assistant': '目标太大了'
@@ -30,7 +31,7 @@
     const link = figure.querySelector('a');
     function select(id) {
       const project = projects.find(p => p.id === id);
-      const opensWorkbench = ['installer', 'life-assistant'].includes(id);
+      const opensWorkbench = ['installer', 'life-assistant', 'english-island'].includes(id);
       const prefix = draft ? '/editor-media/' : '/assets/covers/';
       const hasCover = typeof project.cover === 'string' && project.cover.startsWith(prefix) && !project.cover.slice(prefix.length).match(/[/\\]/);
       image.hidden = !hasCover;
@@ -42,8 +43,8 @@
       link.setAttribute('aria-label', '打开' + project.title);
       figure.dataset.preview = id;
       replaceText('.herofigure .caption strong', project.title);
-      replaceText('.herofigure .caption small', groups[Number(types[id].group)] + (id === 'cup-rack' ? ' · AI 文生图' : ''));
-      replaceText('.herofigure .caplink', opensWorkbench ? '打开交互演示' : '查看设计图');
+      replaceText('.herofigure .caption small', groups[Number(types[id].group)] + (id === 'cup-rack' ? ' · AI 文生图' : id === 'english-island' ? ' · 少儿英语' : ''));
+      replaceText('.herofigure .caplink', types[id].action || (opensWorkbench ? '打开交互演示' : '查看设计图'));
       replaceText('.hero-solution', project.summary);
       for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.preview === id));
     }
@@ -51,11 +52,11 @@
       button.textContent = projectQuestions[button.dataset.preview];
       button.addEventListener('click', () => select(button.dataset.preview));
     }
-    select('cup-rack');
+    select('english-island');
   }
   function card(project, type, featured) {
     const link = element('a', 'project ' + (featured ? 'featured' : 'compact'));
-    const opensWorkbench = ['installer','life-assistant'].includes(project.id);
+    const opensWorkbench = ['installer','life-assistant','english-island'].includes(project.id);
     link.href = opensWorkbench ? url('demos/' + project.id + '.html') : caseUrl(project.id);
     link.dataset.group = type.group;
     const toolbar = element('div', 'work-toolbar');
@@ -81,9 +82,10 @@
     const meta = element('div', 'meta');
     meta.append(element('span','',groups[Number(type.group)]));
     if (project.id === 'cup-rack') meta.append(element('span','','AI 文生图'));
+    if (project.id === 'english-island') meta.append(element('span','','少儿英语 · 养成陪伴'));
     if (project.id === 'installer') meta.append(element('span','reach','覆盖 200+ 位同事使用与培训'));
     body.append(meta, element('h3','',project.title), element('p','',project.summary));
-    link.append(toolbar, art, body, element('span','detailhint',opensWorkbench ? '打开交互演示' : '查看设计图'));
+    link.append(toolbar, art, body, element('span','detailhint',type.action || (opensWorkbench ? '打开交互演示' : '查看设计图')));
     return link;
   }
   function render(data, types) {
@@ -99,6 +101,8 @@
     }
     replaceText('#catalog-title', data.catalogTitle);
     replaceText('.catalog-intro', data.catalogIntro);
+    replaceText('.featured-heading .textlink', '查看全部 ' + projects.length + ' 个项目');
+    replaceText('[data-filter="all"] span', String(projects.length).padStart(2, '0'));
     const cards = document.querySelector('.cards');
     if (cards) {
       cards.replaceChildren(...projects.map(p => card(p,types[p.id],true)));

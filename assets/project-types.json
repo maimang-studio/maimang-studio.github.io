@@ -1,4 +1,9 @@
 {
+  "english-island": {
+    "group": "1",
+    "icon": "◎",
+    "action": "试玩游戏"
+  },
   "installer": {
     "group": "0",
     "icon": "▦"

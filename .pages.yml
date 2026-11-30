@@ -15,11 +15,11 @@ content:
       - {name: catalogIntro, label: 作品集页简介, type: text, required: true}
       - name: projects
         label: 项目展示顺序
-        description: 调整列表顺序即可排序。三个作品同步显示在首页的代表作品区。
+        description: 调整列表顺序即可排序。作品同步显示在首页的代表作品区。
         type: object
         list:
-          min: 3
-          max: 3
+          min: 4
+          max: 4
           collapsible:
             collapsed: true
             summary: "{index} · {fields.title}"

@@ -1,8 +1,15 @@
 {
   "homeIntro": "具备 AI Native 思维与 AI Build 能力，擅长场景挖掘、需求分析与 Vibe Coding，快速搭建 Demo、验证方案并迭代，推动 AI 应用落地。",
   "catalogTitle": "我的作品集",
-  "catalogIntro": "这里有三个我亲自设计的项目：给团队用的安装助手、面向门店的磁吸杯架，以及我每天在用的个人效率工作台。",
+  "catalogIntro": "这里有四个我亲自设计的项目：少儿英语游戏、团队安装助手、磁吸式模块化杯架，以及个人效率工作台。",
   "projects": [
+    {
+      "id": "english-island",
+      "title": "奇幻英语岛",
+      "summary": "面向少儿的英语养成陪伴游戏，把英语小任务放进岛屿冒险，让孩子在探索、奖励与萌宠陪伴中玩中学、一起成长。",
+      "intro": "我将少儿英语练习与岛屿冒险、萌宠养成结合，围绕「玩中学」设计任务与反馈。孩子通过听辨、拼写和阅读小任务推进故事，与伙伴互动并见证它的成长，体验持续探索与陪伴。",
+      "cover": "/editor-media/english-island.webp"
+    },
     {
       "id": "installer",
       "title": "Codex 安装助手",
