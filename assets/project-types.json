@@ -2,7 +2,8 @@
   "english-island": {
     "group": "1",
     "icon": "◎",
-    "action": "试玩游戏"
+    "action": "进入游戏",
+    "url": "https://wordplanet-demo.app.workbuddy.host/?sharecode=BIQN3HKFDI"
   },
   "installer": {
     "group": "0",

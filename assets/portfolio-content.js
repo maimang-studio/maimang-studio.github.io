@@ -18,6 +18,9 @@
   function caseUrl(id) {
     return url('projects/' + id + '.html') + (draft ? '?preview=draft' : '');
   }
+  function entryUrl(id, type) {
+    return type.url || (['installer', 'life-assistant'].includes(id) ? url('demos/' + id + '.html') : caseUrl(id));
+  }
   function renderHero(projects, types) {
     const figure = document.querySelector('.herofigure');
     const choices = [...document.querySelectorAll('button[data-preview]')];
@@ -33,7 +36,8 @@
         image.src = new URL(project.cover.slice(1), source).href + stamp;
       }
       image.alt = id === 'cup-rack' ? '杯盖收纳盒和抽屉底座的两张原设计图' : project.title + '界面预览';
-      link.href = opensWorkbench ? url('demos/' + id + '.html') : caseUrl(id);
+      link.href = entryUrl(id, types[id]);
+      link.referrerPolicy = types[id].url ? 'no-referrer' : '';
       link.setAttribute('aria-label', '打开' + project.title);
       figure.dataset.preview = id;
       replaceText('.herofigure .caption strong', project.title);
@@ -51,7 +55,8 @@
   function card(project, type, featured) {
     const link = element('a', 'project ' + (featured ? 'featured' : 'compact'));
     const opensWorkbench = ['installer','life-assistant','english-island'].includes(project.id);
-    link.href = opensWorkbench ? url('demos/' + project.id + '.html') : caseUrl(project.id);
+    link.href = entryUrl(project.id, type);
+    if (type.url) link.referrerPolicy = 'no-referrer';
     link.dataset.group = type.group;
     const toolbar = element('div', 'work-toolbar');
     const dots = element('span', 'play-dots');
