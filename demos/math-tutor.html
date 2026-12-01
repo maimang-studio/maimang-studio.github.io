@@ -1,129 +1,216 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#214d3b"><title>习题间 · 数学错题辅导</title>
-<style>
-:root{--ink:#20382c;--pine:#245641;--dark:#163e2f;--soft:#e9f1e6;--gold:#f1cc63;--line:#d1d9cb;--mist:#f5f6ef;--paper:#fffefa;--muted:#53645a;--brick:#a64333;--mono:Consolas,"Courier New",monospace;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--mist);font-size:16px}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b47722;outline-offset:3px}button:disabled{cursor:default}button{border:none}header{background:var(--dark);color:#f8f8ee}.mast{max-width:1240px;margin:auto;padding:18px clamp(18px,4vw,54px);display:flex;align-items:center;gap:13px}.brand{font-size:24px;font-weight:800;letter-spacing:.09em}.mark{width:37px;height:36px;background:var(--gold);color:var(--dark);display:grid;place-items:center;border-radius:9px;transform:rotate(-4deg)}.brand-note{border-left:1px solid #739084;padding-left:15px;margin-left:3px;color:#d4e0d5;font-size:14px}.tabs{margin-left:auto;display:flex;gap:3px;padding:4px;background:#103326;border:1px solid #4b6b57;border-radius:8px}.tabs button{border-radius:5px;background:transparent;color:#d9e4d9;padding:8px 17px;font-size:14px;font-weight:600}.tabs button[aria-pressed=true]{background:#f5f5e9;color:#244434}main{max-width:1240px;padding:30px clamp(18px,4vw,54px) 20px;margin:auto}.eyebrow,.label{font-size:14px;font-weight:600;color:var(--muted)}.page-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:0 0 22px}.page-head h1{font-family:"Songti SC","SimSun",serif;font-size:clamp(32px,3.6vw,51px);letter-spacing:-.04em;margin:5px 0 0;font-weight:800;line-height:1.18}.page-head .crumb{font-size:14px;color:var(--muted)}.quiet{background:transparent;text-decoration:underline;text-underline-offset:4px;color:var(--muted);padding:8px 2px;font-size:14px}.trail{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:9px;background:#fbfcf7;padding:14px 19px;margin-bottom:18px}.trail .step{display:flex;align-items:center;gap:8px;color:#647067;font-size:14px;white-space:nowrap}.trail .step strong{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;font:14px var(--mono);border:1px solid #a6b3a6;font-weight:700}.trail .step.active{color:var(--dark);font-weight:700}.trail .step.active strong{background:var(--gold);border-color:var(--gold);color:var(--ink)}.trail .step.done strong{background:var(--pine);border-color:var(--pine);color:white}.wire{height:1px;background:#cbd4c7;flex:1;margin:0 clamp(5px,1.1vw,18px)}.workspace{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:17px;align-items:stretch}.card{border:1px solid #cbd5c7;background:var(--paper);border-radius:13px;overflow:hidden}.cardbar{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:9px}.cardbar h2{font-size:18px;margin:0;display:flex;gap:9px;align-items:center}.num{font:13px var(--mono);color:var(--muted)}.lesson{display:flex;flex-direction:column}.prompt{font-size:clamp(17px,1.55vw,21px);font-weight:600;line-height:1.65;margin:18px 24px 12px}.scene{position:relative;margin:0 20px;border:1px solid #d3dcca;border-radius:8px;background-color:#f0f4e7;background-image:linear-gradient(#cbd7bf48 1px,transparent 1px),linear-gradient(90deg,#cbd7bf48 1px,transparent 1px);background-size:18px 18px;overflow:hidden;display:grid;place-items:center;min-height:218px}.scene svg{display:block;width:100%;height:auto;max-height:272px}.scene svg text{font-family:var(--mono),"Microsoft YaHei",sans-serif;paint-order:stroke;stroke:#f3f6ea;stroke-width:5;stroke-linejoin:round;fill:#244835;font-weight:bold}.scene svg .minor{font-size:13px;font-weight:500}.sketchcap{font-size:13px;margin:7px 22px 10px;color:var(--muted)}.working{margin:auto 22px 19px;padding:14px 0 0;border-top:1px dashed #b9c6b5}.working .line{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:6px}.equation{font-family:Georgia,"Times New Roman","Songti SC",serif;font-size:clamp(20px,2.1vw,28px);font-style:italic;color:#414a40}.tag{font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px;color:var(--brick);background:#f9e8df}.tag.ok{background:#e2eddf;color:var(--pine)}.coach{display:flex;flex-direction:column}.teacher{display:flex;align-items:center;gap:10px}.avatar{width:37px;height:37px;border-radius:11px;border:1px solid #bcccac;background:#eff3d6;display:grid;place-items:center}.teacher small{display:block;font-size:12px;color:var(--muted);margin-top:2px}.coach-body{padding:19px 22px 20px}.coach-body h3{margin:0 0 9px;font-size:24px;letter-spacing:-.04em;line-height:1.4}.intro{color:var(--muted);line-height:1.65;margin:0 0 15px;font-size:15px}.choices{display:grid;gap:9px}.choice{width:100%;padding:11px 12px;text-align:left;display:flex;align-items:center;gap:10px;border:1px solid #c8d3c3;border-radius:7px;background:#fffefa;font-size:15px;line-height:1.55}.choice b{display:grid;place-items:center;min-width:24px;height:24px;background:#eef1e8;border:1px solid #d2dacc;border-radius:5px;font:14px var(--mono)}.choice:hover,.hint:hover,.flow-node:hover{background:#f0f3e9;border-color:#75927b}.choice[aria-pressed=true]{background:#eaf2e4;border-color:#4e7e59;box-shadow:inset 2px 0 #487546}.choice[aria-pressed=true] b{background:var(--pine);color:white}.hint{border:1px solid #bbcab6;background:#f9faf4;border-radius:6px;font-size:14px;padding:8px 12px}.primary{border:1px solid var(--pine);color:white;background:var(--pine);border-radius:7px;font-weight:700;padding:12px 17px;min-height:44px;line-height:1.35}.primary:hover{background:#163f2c}.primary:disabled{background:#e4e9de;border-color:#d3dcce;color:#62705e}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px}.actions .primary{margin-left:auto}.actions .primary:only-child{width:100%}.mini{font-size:13px;color:var(--muted)}.caption{border-top:1px solid var(--line);margin-top:18px;padding-top:12px;color:var(--muted);font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:15px}.note{background:#f4f3e2;border-left:3px solid #c09638;padding:10px 12px;font-size:15px;line-height:1.65;margin:11px 0}.feedback:empty{display:none}.feedback{margin:11px 0 0;color:#8b372a;font-size:14px;line-height:1.6}.inputrow{display:flex;align-items:center;gap:10px;margin:6px 0 12px}.inputrow input{min-width:0;width:100%;border:1px solid #8da38c;border-radius:6px;background:#fffefa;padding:9px 12px;color:var(--ink);height:43px}.inputrow span{font:19px Georgia,serif;white-space:nowrap}.metric{display:grid;grid-template-columns:80px 1fr;padding:9px 0;border-bottom:1px solid #e1e5da;gap:10px;font-size:14px;line-height:1.5}.metric span{color:var(--muted)}[hidden]{display:none!important}.map-layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(235px,.75fr);gap:16px}.mapboard{background-color:#fbfcf7;background-image:radial-gradient(#becbb5 1px,transparent 1px);background-size:15px 15px;padding:22px 16px}.flow-row{display:flex;align-items:stretch;justify-content:center;gap:8px}.flow-node{display:block;background:#fffefa;border:1px solid #91a58a;border-radius:8px;padding:9px 14px;line-height:1.5;font-weight:600;min-width:155px}.flow-node small{display:block;color:var(--muted);font-size:12px;font-weight:400}.flow-node[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}.flow-node[aria-pressed=true] small{color:#eef4e9}.flow-node.branch{min-width:0;flex:1;font-size:14px}.junction{margin:0 auto;height:18px;width:1px;background:#81967e}.fork{height:13px;width:67%;border:1px solid #81967e;border-bottom:0;border-radius:5px 5px 0 0;margin:auto}.join{transform:rotate(180deg)}.detail{padding:22px;align-self:start}.detail h2{font-size:23px;margin:8px 0}.detail h3{font-size:15px;margin:15px 0 4px}.detail p{font-size:15px;color:var(--muted);line-height:1.65;margin:0}.detail .primary{margin-top:18px;width:100%}.map-head{font-size:15px;margin-bottom:14px;color:var(--muted)}.resetbox{max-width:350px;border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--ink);background:var(--paper)}.resetbox::backdrop{background:#142d2199}.resetbox h2{margin:0;font-size:21px}.resetbox p{font-size:15px;line-height:1.6}.resetbox .actions{justify-content:end}.chip{display:inline-block;background:#e5edda;color:var(--pine);padding:4px 9px;border-radius:5px;font-size:13px}.materialize{animation:appear .45s ease-out both}@keyframes appear{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}@media(max-width:800px){.mast{padding:13px 18px}.brand-note{display:none}main{padding:21px 16px}.workspace,.map-layout{grid-template-columns:1fr}.scene{min-height:150px}.scene svg{max-height:200px}.prompt{margin-top:13px}.working{padding-top:8px;margin-bottom:12px}.trail{padding:10px 12px}.trail .step{gap:5px}.wire{margin:0 5px}.cardbar{padding:12px 18px}.coach-body{padding:16px 18px}.detail{padding:18px}.workspace{gap:12px}}@media(max-width:520px){.brand{font-size:20px}.mark{width:31px;height:31px}.mast{gap:8px}.tabs button{font-size:13px;padding:7px 9px}.page-head{margin-bottom:15px}.trail{justify-content:space-between;align-items:start;padding:9px 4px}.trail .step{flex:1;flex-direction:column;font-size:12px}.trail .wire{display:none}.step strong{font-size:12px}.prompt{font-size:17px;margin:12px 15px 8px}.scene{margin:0 13px}.sketchcap{margin:4px 16px 8px}.working{margin:0 16px 12px}.coach-body h3{font-size:21px}.flow-node.branch{padding:7px 3px}.flow-row{gap:5px}.caption{display:block;line-height:1.65}.caption span+span{display:block}.flow-node{min-width:135px}.mapboard{padding:15px 9px}.page-head .crumb{font-size:13px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}@media print{header,.quiet,.caption,.detail .primary,.resetbox{display:none!important}.map-layout{display:block}.mapboard{break-inside:avoid}.detail{margin-top:10px}.page-head{margin-bottom:8px}main{padding:0}}
-</style></head>
-<body>
-<header><div class="mast"><span class="mark" aria-hidden="true"><svg width="28" height="26" viewBox="0 0 28 26"><path d="m3 19 8-13 3 7 10-7-8 15-5-8-5 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b class="brand">习题间</b><span class="brand-note">数学错题辅导原型</span><nav class="tabs" aria-label="切换视图"><button id="tutorTab" aria-pressed="true">辅导演示</button><button id="flowTab" aria-pressed="false">产品流程图</button></nav></div></header>
-<main>
-<div class="page-head"><div><div class="crumb" id="crumb">小学数学　/　五年级　/　图形与几何</div><h1 id="pageTitle">梯形的面积</h1></div><button class="quiet" id="reset">重新开始</button></div>
-<section id="tutor"><div class="trail" id="trail" aria-label="辅导进度"></div><div class="workspace">
-<article class="card lesson"><div class="cardbar"><h2><span aria-hidden="true">▤</span><span id="paperTitle">我的错题</span></h2><span class="num" id="problemNo">01 / 02</span></div>
-<p id="problem" class="prompt"></p><div class="scene" id="scene"></div><div class="sketchcap" id="figcap"></div>
-<div class="working"><div class="label" id="worklabel"></div><div class="line" id="workline"></div></div></article>
-<section class="card coach" aria-label="辅导对话"><div class="cardbar"><div class="teacher"><span class="avatar" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32"><path d="M9 10 8 5l6 4m6 0 5-4-1 7" fill="#e2bb55" stroke="#264835" stroke-width="1.5"/><rect x="4" y="10" width="24" height="16" rx="7" fill="#f3d87a" stroke="#264835" stroke-width="1.7"/><path d="M9 16q2-3 4 0m6 0q2-3 4 0m-10 4q3 3 6 0" fill="none" stroke="#264835" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>AI 数学老师</b><small>错题辅导</small></div></div><span class="chip" id="coachState"></span></div><div class="coach-body" id="panel"></div></section>
-</div></section>
-<section id="flow" hidden><div class="map-head">点选流程节点，查看学生的操作、老师的回应和进入下一步的条件。</div><div class="map-layout"><div class="card mapboard" id="map"></div><aside class="card detail" id="detail"></aside></div></section>
-<div class="caption"><span>交互原型 · 使用示例题与预设辅导分支</span><span>可离线体验，无需账号</span></div></main>
-<dialog id="resetBox" class="resetbox"><h2>重新做这道题？</h2><p>这次的作答和提示记录会清空。</p><div class="actions"><button class="hint" id="cancel">继续当前进度</button><button class="primary" id="confirm">重新开始</button></div></dialog>
-<script>
-'use strict';
-const el=id=>document.getElementById(id);
-const names=['说说思路','看图验证','订正原题','独立练习','学习记录'];
-const routes=[
- {label:'我记得要除以 2，写算式时漏了。',short:'公式漏项',title:'先看看，36 平方米是谁的面积？',desc:'点一下，把同样大的第二块花圃拼上去。对照拼图和原题，看看最后一步少了什么。',action:'拼上第二个梯形',question:'拼好的图形有 36 平方米，一块花圃占几份？',choices:['占整个拼图的一半','占整个拼图的全部'],answer:0,retry:'看看两块颜色不同的花圃，它们的形状和大小一样。'},
- {label:'我把上底、下底相加，当成了一条底。',short:'底边对应错误',title:'4 米和 8 米在哪条边上？',desc:'先找原图的上底和下底。再把两块花圃拼起来，看看什么图形的底才有 12 米。',action:'标出拼图的整条底',question:'4＋8＝12 米，量的是哪一条底？',choices:['原来一块梯形的下底','两块梯形拼成的平行四边形的底'],answer:1,retry:'顺着拼图底部的粗线，从最左端一直看到最右端。'},
- {label:'我还说不清，想从图上看一遍。',short:'需要图形示范',title:'把两块花圃拼一拼',desc:'拿一块完全一样的梯形，转半圈，贴在原图右边。两块之间没有重叠，也没有空隙。',action:'看拼合后的图形',question:'新图的高仍是 3 米，它包含几个一样大的梯形？',choices:['一个','两个'],answer:1,retry:'绿色是原来的花圃，黄色是后来拼入的那一块。'}
-];
-const initial=()=>({step:0,route:null,shown:false,check:null,checked:false,original:'',practice:'',reason:null,hint:false,origErrors:0,tries:0,firstPass:null,err:'',finished:false});
-let s=initial(),view='tutor',node='entry';
-const reasons=['斜边是高，两底相加后乘 5 再除以 2。','把上下底的和乘垂直高度，再除以 2。','两条底相加后直接乘高。'];
-function svg(tag,attrs){return '<'+tag+' '+attrs+'/>'}
-function drawing(){
- const transfer=s.step>=3, joined=s.step===1&&s.shown;
- const v=transfer?'0 0 500 225':joined?'25 0 470 225':'0 0 500 225';
- const poly=transfer?'100,170 190,50 370,50 400,170':joined?'70,165 150,45 270,45 310,165':'105,165 185,45 305,45 345,165';
- const text=(x,y,t,size=17)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'">'+t+'</text>';
- const line=(x,y,X,Y,attr='')=>svg('line','x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" '+attr);
- const dash='stroke="#4d644c" stroke-width="1.8" stroke-dasharray="5 4"';
- const altitude=(x,T,B)=>line(x,T,x,B,dash)+'<path d="M'+x+' '+(B-11)+'h11v11" fill="none" stroke="#53694c" stroke-width="1.6"/>';
- let diagram='<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path d="M0 0V8" stroke="#5a8968" stroke-opacity=".3" stroke-width="2"/></pattern></defs>';
- diagram+='<polygon points="'+poly+'" fill="#c5ddaf" stroke="#315942" stroke-width="2.6"/><polygon points="'+poly+'" fill="url(#hatch)"/>';
- if(joined){
-  diagram+='<g class="materialize"><polygon points="270,45 510,45 430,165 310,165" transform="translate(0 0)" fill="#f2d984" stroke="#796331" stroke-width="2.6"/></g>';
-  // The translated second trapezoid shares the entire sloping side of the first.
-  diagram+=altitude(150,45,165)+text(178,112,'3 m')+text(209,32,'4 m')+text(190,190,'8 m')+text(371,190,'4 m');
-  if(s.route===1)diagram+='<path d="M70 198v6h360v-6" fill="none" stroke="#a06519" stroke-width="3"/>'+text(250,223,'12 m',15);
- }else if(transfer){diagram+=altitude(190,50,170)+text(222,118,'4 m')+text(280,38,'6 m')+text(251,196,'10 m')+text(134,105,'5 m');}
- else{diagram+=altitude(185,45,165)+text(212,112,'3 m')+text(245,32,'4 m')+text(225,190,'8 m');}
- const alt=transfer?'梯形上底6米、下底10米、垂直高4米、斜边5米':joined?'两个全等的梯形拼成平行四边形，底12米，高3米':'梯形上底4米、下底8米，垂直高3米';
- return '<svg viewBox="'+(joined?'28 0 510 229':v)+'" role="img" aria-label="'+alt+'">'+diagram+'</svg>';
-}
-function choiceList(labels,selected,key){return '<div class="choices" role="group">'+labels.map((t,i)=>'<button class="choice" data-key="'+key+'" data-i="'+i+'" aria-pressed="'+(selected===i)+'"><b>'+String.fromCharCode(65+i)+'</b><span>'+t+'</span></button>').join('')+'</div>'}
-function primary(label,key,disabled=false){return '<button class="primary" data-act="'+key+'" '+(disabled?'disabled':'')+'>'+label+'</button>'}
-const feedback=()=>'<p id="feedback" class="feedback" role="status">'+s.err+'</p>';
-const intro=(t,p)=>'<h3 tabindex="-1">'+t+'</h3><p class="intro">'+p+'</p>';
-const numeric=(label,placeholder)=>'<label for="amount" class="label">'+label+'</label><div class="inputrow"><input id="amount" type="text" inputmode="decimal" maxlength="12" autocomplete="off" placeholder="'+placeholder+'"><span>m²</span></div>';
-const actions=(b,extra='')=>'<div class="actions">'+extra+b+'</div>';
-function render(){
- const trans=s.step>=3;
- el('trail').innerHTML=names.map((n,i)=>(i?'<i class="wire"></i>':'')+'<div class="step '+(i===s.step?'active':i<s.step?'done':'')+'" '+(i===s.step?'aria-current="step"':'')+'><strong>'+(i<s.step?'✓':i+1)+'</strong>'+n+'</div>').join('');
- el('paperTitle').textContent=trans?'变式练习':'我的错题';el('problemNo').textContent=trans?'02 / 02':'01 / 02';
- el('problem').textContent=trans?'一块梯形菜地，两条底分别长 6 米、10 米。图上还有两个长度，菜地的面积是多少？':'一块梯形花圃，上底 4 米，下底 8 米，高 3 米。它的面积是多少平方米？';
- el('scene').innerHTML=drawing();el('figcap').textContent=s.step===1&&s.shown?'绿色为原图，黄色为旋转半圈后的复制图。':trans?'图中的小方角标记直角。':'花圃示意图 · 虚线表示垂直高度';
- el('worklabel').textContent=trans?(s.finished?'本次作答':'作答要求'):'原来的作答';
- el('workline').innerHTML=trans?(s.finished?'<span class="equation">32 m²</span><span class="tag ok">已完成</span>':'<span>选对高度，写出面积，并说明算法。</span>'):'<span class="equation">（4 ＋ 8）× 3 ＝ 36 m²</span><span class="tag">待订正</span>';
- el('coachState').textContent=names[s.step];
- const r=routes[s.route]||routes[0];let h='';
- if(s.step===0){h=intro('你当时是怎么想的？','看到你的算式了。选一句最接近当时想法的话，我们从那里开始。')+choiceList(routes.map(x=>x.label),s.route,'route')+actions(primary('看看我的思路','routeNext',s.route===null));}
- if(s.step===1){
-  h=intro(r.title,r.desc);
-  if(!s.shown)h+=actions(primary(r.action,'show'));
-  else if(!s.checked)h+='<p class="label">'+r.question+'</p>'+choiceList(r.choices,s.check,'check')+feedback()+actions(primary('确认我的判断','check',s.check===null));
-  else h+='<div class="note">是的。拼图的底是 12 米，高是 3 米。36 平方米是两块花圃合起来的面积。</div>'+actions(primary('自己订正原题','correct'));
- }
- if(s.step===2){h=intro('现在，一块花圃有多大？','拼图先收起来。回到左边的原题，写下你重新计算的面积。')+numeric('花圃的面积','输入数字')+(s.hint?'<div class="note">你最初算出的 36 平方米包含两块完全相同的花圃。</div>':'')+feedback()+actions(primary('提交订正','submitOriginal'),'<button class="hint" data-act="hint" '+(s.hint?'disabled':'')+'>'+(s.hint?'已看提示':'再给我一点提示')+'</button>');}
- if(s.step===3){h=intro('换一块菜地，自己试一次','上一题已订正为 18 平方米。这次请自己选用图中的长度，并说明理由。')+numeric('菜地的面积','输入数字')+'<p class="label">你采用了哪种算法？</p>'+choiceList(reasons,s.reason,'reason')+feedback()+actions(primary('提交独立练习','submitPractice'));}
- if(s.step===4){h=intro('这次你学会了什么？',s.firstPass?'换了图形和数据，你第一次就独立算对了面积，也选对了理由。':'你在重试后算对了变式题，也选对了理由。下一次可以换个图形，再独立做一次。')+[
-  ['最初思路',r.short],['订正原题','18 平方米 · '+(s.hint?'使用额外提示':'未使用额外提示')],['变式检验','32 平方米 · '+(s.firstPass?'独立首答正确':'第 '+s.tries+' 次提交通过')],['带走的方法','先找两条平行的底和垂直高度，再用两底之和乘高、除以 2。']
- ].map(pair=>'<div class="metric"><span>'+pair[0]+'</span><strong>'+pair[1]+'</strong></div>').join('')+actions(primary('查看产品流程图','map'));}
- el('panel').innerHTML=h;
- if(el('amount'))el('amount').value=s.step===2?s.original:s.practice;
-}
-function stage(n){s.step=n;s.err='';render();const h=el('panel').querySelector('h3');h.focus({preventScroll:true});if(innerWidth<801)el('trail').scrollIntoView({block:'start'});}
-function err(msg){s.err=msg;const p=el('feedback');if(p)p.textContent=msg;}
-function number(v){const str=v.trim().replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));return /^(?:\d+\.?\d*|\.\d+)$/.test(str)?Number(str):NaN;}
-el('panel').addEventListener('input',e=>{if(e.target.id==='amount'){s[s.step===2?'original':'practice']=e.target.value;err('')}});
-el('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='amount'){e.preventDefault();el('panel').querySelector('.primary').click();}});
-el('panel').addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.key){const k=b.dataset.key;s[k]=Number(b.dataset.i);s.err='';render();el('panel').querySelector('[data-key="'+k+'"][data-i="'+s[k]+'"]').focus({preventScroll:true});return;}
- switch(b.dataset.act){
- case 'routeNext':stage(1);break;
- case 'show':s.shown=true;render();el('panel').querySelector('.choice').focus({preventScroll:true});if(innerWidth<801)el('scene').scrollIntoView({block:'center'});break;
- case 'check':if(s.check!==routes[s.route].answer){err(routes[s.route].retry);return} s.checked=true;render();el('panel').querySelector('.primary').focus({preventScroll:true});break;
- case 'correct':stage(2);break;
- case 'hint':s.hint=true;render();el('amount').focus({preventScroll:true});break;
- case 'submitOriginal':if(!Number.isFinite(number(s.original))){err('请先填一个数字。');return} if(number(s.original)!==18){s.origErrors++;err('再核对一下：你写的是一块花圃的面积吗？');return}stage(3);break;
- case 'submitPractice':if(!Number.isFinite(number(s.practice))||s.reason===null){err('请填写面积，并选出你的算法。');return}
-  s.tries++;const ok=number(s.practice)===32&&s.reason===1;if(s.tries===1)s.firstPass=ok;
-  if(!ok){err('这次的面积和算法没有同时答对。请重新看图，再试一次。');return}
-  s.finished=true;stage(4);break;
- case 'map':setView('flow');break;
- }});
-const nodes={
- entry:['查看原题','展示题图与学生原算式','读题，查看自己写过的算式。','保留原来的 36 平方米，让学生先解释自己的想法。','学生看到原题，进入思路选择。'],
- why:['选择思路','根据学生自述分流','选择最贴近当时想法的一句话。','保留所选原因，给出对应的图形任务。','必须选定一种思路，才开始讲解。'],
- a:['公式漏项','对照一份与两份','拼上一个全等的梯形，判断一块占拼图几分之几。','用两种颜色标明“一个”和“两个”对应的面积。','判断正确后进入订正；答错时保留拼图并重试。'],
- b:['底边误判','定位 12 米的底','指出上底和下底的和属于哪个图形。','拼成平行四边形，高亮整条底边。','能把 12 米对应到拼图的底边后继续。'],
- c:['暂不确定','用拼图建立直观认识','观察两个全等梯形拼合，数一数拼图包含几块。','给出完整拼图，再请学生解释数量关系。','答对后收起拼图，让学生回到原题。'],
- fix:['独立订正','回到原题，支持按需提示','重新计算原题的面积，必要时主动查看提示。','区分用了提示和未用提示，答错时允许重算。','提交 18 平方米后换题。'],
- transfer:['变式检验','新图形、新数值、无提示','从 4 米高和 5 米斜边中选取正确数据，提交面积与算法。','同时检查面积和理由，记录首答与重试次数。','32 平方米且理由正确，才进入记录。'],
- record:['学习记录','呈现本次学习证据','查看最初思路、提示使用情况和变式题表现。','分别显示当场订正和独立迁移的结果。','可重新体验其他分支。']
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173e36"><title>寒雪老师产品策略推演 · 一道错题如何改变下一次教学</title>
+<style>:root{--ink:#173b32;--dim:#4e6259;--pine:#20523e;--line:#d0d9cb;--paper:#fffefa;--ground:#f3f5ef;--yellow:#f1cc6c;--light:#eaf2e5;font:16px/1.65 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--ground)}
+*{box-sizing:border-box}body{margin:0}button,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b47718;outline-offset:3px}button{border:1px solid var(--line);background:var(--paper);border-radius:6px}button:hover{border-color:#71907b;background:#f4f7ed}button[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}[hidden]{display:none!important}.wrap{width:min(1210px,100%);padding-inline:clamp(16px,3.4vw,44px);margin:auto}header{background:#173e33;color:#fff}.top{display:flex;align-items:center;justify-content:space-between;gap:22px;padding-block:14px}.identity{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750}.logo{width:33px;height:33px;border-radius:7px;display:grid;place-items:center;font:bold 31px/1 Georgia;color:var(--pine);background:var(--yellow)}.subbrand{font-size:14px;font-weight:400;color:#d8e6d9}.top nav{display:flex;gap:3px;background:#123226;border:1px solid #5b7765;padding:3px;border-radius:7px}.top nav button{border:0;background:transparent;padding:7px 13px;color:#edf4e9;font-size:14px;font-weight:600}.top nav button[aria-pressed=true]{background:#f5f5e7;color:var(--ink)}.intro{padding:27px 0 19px}.over{font-size:13px;font-weight:650;color:var(--dim);margin:0 0 4px;letter-spacing:.03em}.intro h1{font:700 clamp(29px,3.35vw,47px)/1.27 "Songti SC","SimSun",serif;letter-spacing:-.04em;margin:4px 0 9px}.intro>p:last-child{margin:0;color:#42594d;max-width:910px;font-size:16px}.case-layout{display:grid;grid-template-columns:minmax(270px,.83fr) minmax(0,1.57fr);gap:17px;align-items:start}.sheet,.desk,.experiment,.node-detail,#flowFigure{background:var(--paper);border:1px solid var(--line);border-radius:10px}.sheet{overflow:hidden}.sheet-head,.figure-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 18px;background:#e9efdf;border-bottom:1px solid var(--line)}.sheet-head span,.figure-head span,.reader-note,.answer small{font-size:13px;color:var(--dim)}.sheet-body{padding:15px 18px 16px}.task{margin:0 0 9px;font-size:16px;font-weight:600}.geometry{display:grid;place-items:center;background-color:#f1f5e7;background-image:linear-gradient(#cad8ba55 1px,transparent 1px),linear-gradient(90deg,#cad8ba55 1px,transparent 1px);background-size:17px 17px;border:1px solid #cbd7bf;border-radius:5px}.geometry svg{width:100%;max-height:135px}.answer{padding:8px 0 10px;border-bottom:1px dashed #aebda9}.answer div{font:italic clamp(19px,1.9vw,26px)/1.5 Georgia,serif}.answer em{color:#96412d;text-decoration:underline;text-decoration-style:wavy;text-underline-offset:4px}.margin-note{margin-top:12px;font-size:14px}.margin-note p{margin:4px 0 0;color:var(--dim)}.desk,.experiment,.node-detail{padding:clamp(17px,2vw,24px)}.section-head{display:flex;align-items:baseline;gap:10px}.section-index{font:bold 15px Consolas,monospace;letter-spacing:-.04em;background:var(--yellow);color:#244839;padding:4px 6px;border-radius:3px}.section-head h2,.experiment h2,.node-detail h2{font-size:clamp(19px,1.7vw,24px);line-height:1.45;letter-spacing:-.03em;margin:0}.lede{margin:5px 0 14px;color:var(--dim)}.select-line{display:flex;align-items:center;gap:12px}.select-line label,.fieldtitle{font-size:14px;font-weight:700}.select-line select{min-width:0;max-width:100%;border:1px solid #a9bca7;border-radius:5px;background:#fbfcf7;padding:7px 9px}.reader-note{margin:4px 0 12px}.action-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.action-grid button{text-align:left;padding:9px 11px;line-height:1.5}.action-grid span,.node small{display:block;color:var(--dim);font-size:13px;font-weight:400}.action-grid [aria-pressed=true] span,.node[aria-pressed=true] small{color:#e1eedb}#transcript{border-top:1px solid var(--line);padding-top:11px;margin-top:15px}#transcript h3{font-size:16px;margin:0 0 5px}#transcript p{margin:0;color:var(--dim)}.logrow{display:grid;grid-template-columns:78px 1fr;gap:9px;margin:7px 0;font-size:15px}.logrow b{font-size:14px;color:#3f6251}.logrow span{overflow-wrap:anywhere}.soft-btn,.bottom-nav button,.controls button{padding:7px 12px;font-size:14px;line-height:1.5}.soft-btn{margin:5px 5px 0 0}.bottom-nav{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.bottom-nav button{background:var(--paper);color:#315b45;border-color:#9fb69f;font-weight:650}#journey,#revisit{margin:23px 0 0}.stage-content{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:11px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:18px 20px}.memo{border-right:1px solid var(--line);padding-right:20px}.memo p{margin:3px 0 7px;color:var(--dim)}.quote{border-left:3px solid var(--yellow);padding:5px 10px;background:#faf7e8}.controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.controls button{min-height:38px}.experiment{margin:0 0 14px}.experiment p{margin:8px 0;color:var(--dim)}.twos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}.twos>div{padding:12px 16px;border-radius:6px;background:#edf2e6;border:1px solid var(--line)}.twos p{margin:3px 0}.measures{display:grid;grid-template-columns:96px 1fr;gap:0;margin:10px 0 0}.measures dt,.measures dd{padding:9px 0;border-top:1px solid var(--line);margin:0}.measures dt{font-weight:700}.measures dd{color:var(--dim)}#flowFigure{overflow:hidden}.figure-head{font-size:18px;background:var(--pine);color:white}.figure-head span{color:#e2ebdf}.flow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:20px;background:radial-gradient(#b9c9b3 1px,transparent 1px),#f8faf1;background-size:15px 15px}.flow-stage{padding:4px 0 9px;display:flex;gap:8px;align-items:center}.flow-stage small{background:var(--yellow);border-radius:3px;padding:2px 4px;font:13px Consolas,monospace}.flow-col{position:relative}.flow-col:not(:last-child)::after{content:'›';position:absolute;right:-16px;top:0;color:#5d7b66;font:bold 21px Georgia}.node{width:100%;text-align:left;border-color:#a4b9a3;background:#fffefa;font-size:16px;font-weight:700;padding:9px 11px;margin-bottom:8px;line-height:1.55}.node small{margin-top:3px}.flow-base{display:flex;flex-wrap:wrap;align-items:center;gap:7px 16px;padding:10px 18px;font-size:14px;background:#e8efdf;border-top:1px solid var(--line)}.node-detail{margin-top:14px}.node-detail .logrow{grid-template-columns:92px 1fr}.node-links{display:flex;align-items:center;gap:6px;font-size:14px;flex-wrap:wrap}.node-links .soft-btn{margin:0}.position{margin:16px 0 0;border-left:3px solid #709675;padding:4px 12px;font-size:15px;color:var(--dim)}.position b{color:var(--ink)}footer{padding:15px 0 25px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}footer p{margin:6px 0}summary{cursor:pointer;font-weight:600}a{color:var(--pine);overflow-wrap:anywhere}.branch-figure{margin:9px 0;background:#f0f4e7;border-radius:5px;width:100%;max-width:410px}.branch-figure svg{width:100%;max-height:112px;display:block}
+@media(max-width:790px){.case-layout{grid-template-columns:minmax(215px,.8fr) minmax(0,1.3fr)}.action-grid{grid-template-columns:1fr}.action-grid button{display:flex;justify-content:space-between;gap:5px}.flow-grid{grid-template-columns:repeat(2,1fr)}.flow-col:nth-child(2)::after{display:none}.subbrand{display:none}.top{gap:10px}.stage-content{gap:13px;padding:14px}.logrow{grid-template-columns:65px 1fr}}@media(max-width:620px){.top{flex-wrap:wrap;gap:6px;padding-block:9px}.identity{font-size:17px}.logo{width:25px;height:25px;font-size:24px}.top nav{padding:2px}.top nav button{font-size:12px;padding:6px 7px}.intro{padding:18px 0 13px}.intro h1{font-size:29px}.case-layout,.stage-content,.twos{grid-template-columns:1fr}.sheet-body{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:11px 14px}.geometry{grid-column:2;grid-row:1/3}.task{font-size:14px;line-height:1.55;margin:0}.geometry svg{max-height:116px}.answer{border:0;padding:2px 0}.answer div{font-size:16px}.margin-note{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:7px;margin-top:3px}.sheet-head{padding:7px 14px}.action-grid{grid-template-columns:repeat(3,1fr)}.action-grid button{display:block;padding:7px 5px;font-size:14px}.action-grid span{font-size:12px}.desk{padding:14px}.select-line{gap:7px}.memo{border-right:0;border-bottom:1px solid var(--line);padding:0 0 12px}.flow-grid{gap:9px 15px;padding:12px}.flow-col::after{display:none}.flow-base{display:grid;gap:2px}.measures{grid-template-columns:64px 1fr;gap:0 8px;font-size:14px}.select-line select{font-size:14px}.position{margin-top:12px}.experiment,.node-detail{padding:14px}}
+</style></head><body>
+<header><div class="top wrap"><div class="identity"><span class="logo" aria-hidden="true">∿</span><span>寒雪老师<span class="subbrand"> / 产品策略研究</span></span></div><nav aria-label="研究视图"><button data-tab="case">策略推演</button><button data-tab="flow">决策流程图</button><button data-tab="test">验证方案</button></nav></div></header>
+<main class="wrap">
+<section id="case" aria-labelledby="case-title">
+ <div class="intro"><p class="over">一对一家教　/　产品经理案例</p><h1 id="case-title">孩子答了 36，老师要不要讲？</h1><p>做过五年理科家教，我会先决定要不要打断孩子。如果他能自己找出漏写的一步，讲完整道题反而耽误作业；如果他把两条底当成一条边，只改答案又会把问题留到明天。</p></div>
+ <div class="case-layout">
+ <aside class="sheet"><div class="sheet-head"><b>手上的证据</b><span>五年级 · 面积</span></div>
+ <div class="sheet-body"><p class="task">一块梯形花圃，上底 4 米、下底 8 米、高 3 米。求花圃的面积。</p>
+ <div class="geometry"><svg viewBox="0 0 330 137" role="img" aria-label="梯形，上底4米，下底8米，高3米"><defs><pattern id="stripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v8" stroke="#b8d3ae" stroke-width="2"/></pattern></defs><path d="M49 105 103 33 199 33 241 105z" fill="#d2e5c8" stroke="#366954" stroke-width="2.5"/><path d="M49 105 103 33 199 33 241 105z" fill="url(#stripe)"/><path d="M103 33v72" stroke="#366954" stroke-width="2" stroke-dasharray="4 4"/><path d="M103 97h8v8" fill="none" stroke="#366954"/><g fill="#214e3c" font-family="Georgia,serif" font-size="17"><text x="140" y="24">4 m</text><text x="135" y="128">8 m</text><text x="114" y="76" id="heightLabel">3 m</text></g></svg></div>
+ <div class="answer"><small>学生原算式</small><div>(4 + 8) × 3 = <em>36</em> m²</div></div>
+ <div class="margin-note"><b>凭这行算式能判断什么？</b><p>学生把两条底相加后乘了高。“漏写一步”和“不理解为什么减半”都可能写成这样。此时把“梯形面积薄弱”记进学情档案，依据还不够。</p></div></div></aside>
+ <div class="desk"><div class="section-head"><span class="section-index">01</span><h2>选寒雪的第一句话</h2></div>
+ <p class="lede">晚间作业只剩最后一题。你来定首轮策略，再比较它能带回什么证据。</p>
+ <div class="select-line"><label for="learner">回放情境</label><select id="learner"><option value="slip">学生甲 · 清晰题图</option><option value="concept">学生乙 · 同一张题图</option><option value="stuck">学生丙 · 一时说不清</option><option value="blur">输入异常 · 高度读不清</option></select></div>
+ <p class="reader-note">情境供产品评审切换。首次介入时，老师只能看到题图和原算式。</p>
+ <div class="action-grid" aria-label="可比较的首轮策略"><button data-policy="ask"><b>追问一句</b><span>听学生解释 36</span></button><button data-policy="tell"><b>直接讲解</b><span>给公式和正确答案</span></button><button data-policy="verify"><b>先核对题图</b><span>确认数字和垂直线</span></button></div>
+ <div id="transcript" aria-live="polite"></div></div></div>
+ <p class="position"><b>为什么值得在寒雪上做？</b> 拍题给了寒雪原算式，语音追问能补上纸面缺失的理由，错题归档又有机会影响下次选题。我的产品假设是：把“学生刚才在哪一步需要提示”带到下一次，孩子就能少听一段已经会的讲解。这个假设可以用次日变式题检验。</p>
+ <div id="journey" hidden>
+  <div class="section-head"><span class="section-index">02</span><h2>什么时候收手，什么时候多帮一步？</h2></div>
+  <div class="stage-content"><div class="memo"><strong id="routeTitle"></strong><p id="routeBody"></p><div class="branch-figure" id="joined" hidden><svg viewBox="0 0 350 104" role="img" aria-label="两块全等梯形拼成一个平行四边形，底长12米"><polygon points="23,70 65,16 113,16 119,70" fill="#c5ddaf" stroke="#315942" stroke-width="2"/><polygon points="113,16 209,16 167,70 119,70" fill="#efd279" stroke="#796331" stroke-width="2"/><path d="M23 76v5h144v-5" fill="none" stroke="#725a28" stroke-width="2"/><g font-family="sans-serif" font-size="12" fill="#264739"><text x="78" y="98">12 米</text><text x="235" y="43">绿色：原花圃</text><text x="235" y="64">黄色：复制图</text></g></svg></div><div class="quote" id="nextLine"></div></div><div><div class="fieldtitle">模拟下一次学生表现</div><div class="controls" id="signals"><button data-result="self">能自己接着做</button><button data-result="again">仍然卡住</button><button data-result="stop">想先停下</button></div><div id="outcome" aria-live="polite"></div></div></div>
+ </div>
+ <div id="revisit" hidden><div class="section-head"><span class="section-index">03</span><h2>这次辅导，应该改变明天的哪道题？</h2></div>
+ <div class="stage-content"><div class="memo"><strong>次日复测 · 撤掉提示，换一个干扰项</strong><p>换成上底 6 米、下底 10 米、垂直高 4 米的梯形，另标一条 5 米的斜边。让学生独立写面积和选高的理由。只有得到 32 平方米且理由成立，才算这道变式首答通过。</p></div><div><div class="fieldtitle">模拟次日结果</div><div class="controls"><button data-delay="pass">独立答对并解释</button><button data-delay="fail">仍选错数据</button><button data-delay="absent">没有复测</button></div><div id="writeback" aria-live="polite"></div></div></div></div>
+ <div class="bottom-nav"><button data-tab="flow">查看整张决策流程图</button><button data-tab="test">查看上线验证方案</button></div></section>
+
+<section id="flow" hidden aria-labelledby="flow-title"><div class="intro"><p class="over">产品策略　/　决策流程图</p><h1 id="flow-title">一次错答，什么时候值得多问一句？</h1><p>从左到右读这张图：先核实输入，再决定干预深度，最后才更新学情。点击节点可查看触发条件、取舍和需要保留的证据。</p></div>
+<div id="flowFigure"><div class="figure-head"><b>寒雪老师 · 单题辅导策略</b><span>产品设计推演</span></div><div class="flow-grid" id="flowGrid"></div><div class="flow-base"><b>次日核验</b><span>独立答对有理由 → 减少重复练习</span><span>再次出错 → 换最小辨别题</span><span>未到测 → 保留未知</span></div></div>
+<div id="nodeDetail" class="node-detail" aria-live="polite"></div><div class="bottom-nav"><button data-tab="case">回到策略推演</button><button data-tab="test">查看验证方案</button></div></section>
+
+<section id="test" hidden aria-labelledby="test-title"><div class="intro"><p class="over">产品策略　/　验证方案</p><h1 id="test-title">多问的这一轮，值不值得？</h1><p>如果孩子多聊了两分钟，次日仍做不出同类题，这轮对话就没有证明价值。先把“答得快”和“隔天会做”分别量出来。</p></div>
+<div class="experiment"><div class="section-head"><span class="section-index">A/B</span><h2>用同一批题比较两种教法</h2></div>
+<p>首轮只试小学梯形面积题。选择能清晰识别、且出现“两底之和乘高”错式的会话；先按前测水平分层，再按学生随机分组。同一学生固定一组，题目难度、次日提醒时间和复测机会相同。识图不清的两组都先核实。</p>
+<div class="twos"><div><b>A · 直接讲解</b><p>给标准解析，再请孩子订正。这是完成作业代价较低的参照。</p></div><div><b>B · 一句追问后分流</b><p>先问 36 对应哪块面积。能解释的先自纠，概念混淆的看拼图，接不上时缩短任务。</p></div></div>
+<dl class="measures"><dt>主要结果</dt><dd>次日无提示变式首答正确且理由成立的人数 ÷ 分组时应参加复测的人数。另列两组到测率及到测者正确率，防止“只剩好学生回来”掩盖问题。</dd>
+<dt>干预成本</dt><dd>对照辅导用时中位数、开始后退出率、过早给出答案率。按教研盲审判定的错因拆开看，尤其关注本可自行订正的学生。</dd>
+<dt>上线取舍</dt><dd>试验前根据基线约定最小有意义的提升、可接受的用时增量和退出率上限。若增益集中在概念混淆组，保留该组拼图，缩短漏写组；若只提高原题改对率，暂缓扩大。</dd>
+<dt>质量底线</dt><dd>教研先核题、核图、核标准理由。发现讲错公式，停用有关讲法；读图不清仍下诊断的样本，优先修识图确认规则。</dd></dl>
+<p><b>若 B 组胜出，再拆一次原因。</b> 固定追问次数，一组根据回答调整讲法，另一组都看相同的拼图。这样才能分清，收益来自多练了一遍，还是寒雪真的选对了干预。</p></div>
+<div class="experiment"><h2>第一版需要留下什么</h2><p>用匿名学生编号连接同一题的原算式、题图确认状态、学生解释类别、老师给过的提示、是否已展示答案、原题订正和次日首答。每项标注发生顺序，才能区分“在提示后改对”和“独立首答正确”。本原型使用预设脚本，点击仅改变当前页面，不采集学生信息。</p>
+<p><b>产品分工。</b> 让教研确定错因之间可区分的证据和正确讲法，让对话模型把一句追问说自然。是否泄露答案、何时停止追问、何时写入学习记录，用明确规则控制。精准学的知识图谱可以提供候选知识点，学生当场的解释有权推翻这个猜测。</p></div>
+<div class="bottom-nav"><button data-tab="case">回到策略推演</button></div></section>
+<footer><details><summary>公开依据与设计边界</summary><p>寒雪老师产品页展示了拍题和语音求助、交互讲题、举一反三及错题归档。精准学官网将知识图谱与学情诊断列入精准学功能说明。把对话证据用于次日选题，是这份原型提出的产品假设；分支、阈值、学生回应和试验方法均为本次设计。</p><p><a href="https://www.flowmirror.cn/hanxue/" target="_blank" rel="noopener noreferrer">寒雪老师产品页 · https://www.flowmirror.cn/hanxue/</a><br><a href="https://www.flowmirror.cn/" target="_blank" rel="noopener noreferrer">智能精准学官网 · https://www.flowmirror.cn/</a></p></details><p>基于公开资料的非官方产品研究 · 示例对话可离线回放</p></footer></main>
+<script>'use strict';
+const byId = id => document.getElementById(id);
+const state = { learner: 'slip', policy: '', verified: false, result: '', delay: '', view: 'case', node: 'check' };
+
+const learners = {
+  slip: {
+    reply: '36 是两个一样的梯形拼起来的面积。啊，我最后漏写了一步。',
+    evidence: '他能把 36 对应到两块花圃。“漏项”现在有了口头依据，可以让他自己补写一步验证。',
+    title: '把笔还给学生，跳过整段拼图课',
+    reason: '他已经讲出了减半的理由。此时多演示一次公式推导，增加用时，也可能让孩子等老师报数。',
+    next: '“你已经说清 36 表示什么了。把算式补完整，我等你。”',
+    support: '只圈出原式最后一步，请他对照自己刚说的“两块”和“一块”。'
+  },
+  concept: {
+    reply: '12 米就是这块花圃的底呀。底乘高，所以是 36。',
+    evidence: '学生把两条底之和当成原梯形的一条边。此时要求背公式，很难改变他对图形的理解。',
+    title: '只打开一张拼图，让他指认 12 米',
+    reason: '两块全等梯形拼合后，12 米才是新图的一条底。这张图专门检验他能否把算式里的数指回图上。',
+    next: '“在绿色花圃上找找，哪条边长 12 米？再把黄色那块拼上，现在 12 米在哪里？”',
+    support: '高亮拼合图的一条完整底边，让他指出哪一段来自绿色、哪一段来自黄色。'
+  },
+  stuck: {
+    reply: '我不知道。我看见这三个数，就都用上了。',
+    evidence: '还听不出是读图困难还是不了解面积关系。把这一句记成“不会梯形面积”，会把不确定性放大。',
+    title: '把任务缩小到指一条边',
+    reason: '连续问“为什么”只能重复收集沉默。先让学生指出平行的两条边，观察他是否读懂图，再决定是否需要拼图。',
+    next: '“先不算。你能在图上指出互相平行的两条边吗？”',
+    support: '示范指出上底，让他只找下底。如果仍接不上，结束本轮并保留未判定状态。'
+  }
 };
-function mapRender(){
- const btn=(k,branch=false)=>'<button data-node="'+k+'" class="flow-node '+(branch?'branch':'')+'" aria-pressed="'+(node===k)+'">'+nodes[k][0]+'<small>'+nodes[k][1]+'</small></button>';
- const row=h=>'<div class="flow-row">'+h+'</div>',j='<div class="junction"></div>';
- el('map').innerHTML=row(btn('entry'))+j+row(btn('why'))+j+'<div class="fork"></div>'+row(['a','b','c'].map(k=>btn(k,true)).join(''))+'<div class="fork join"></div>'+j+row(btn('fix'))+j+row(btn('transfer'))+j+row(btn('record'));
- const n=nodes[node];el('detail').innerHTML='<span class="chip">节点说明</span><h2>'+n[0]+'</h2>'+['学生操作','老师回应','通过条件'].map((x,i)=>'<h3>'+x+'</h3><p>'+n[i+2]+'</p>').join('')+primary('回到辅导演示','back');
+const direct = {
+  title: '答案已经给出，改对原题只能算订正',
+  reason: '当学生明确只想核对答案，直接讲解可以省时间。代价是原来的思路没有显露，之后的 18 也混入了答案提示。',
+  next: '“今天先订正。这次我已经告诉你答案，下一道换数据时，由你来说明为什么要除以 2。”',
+  support: '给一个全等拼图示例，保留“看过解析”的标记，避免把照抄算作掌握。'
+};
+const rules = [
+  { stage: '核实输入', items: [
+    ['check','题图可读','可以判断原式正误，错因待定。','题图与学生算式都清楚','先保留原式和候选知识点。一道错题不足以判断“梯形面积薄弱”。','题目条件、原算式、信息是否完整。'],
+    ['photo','题图存疑','先核数字，再决定要不要讲。','符号、数字或垂直线辨认不清','请学生核实局部。若无法确认就暂停；读图问题不应变成学生的能力标签。','记输入待确认，不计作知识性错误。']
+  ]},
+  { stage: '取得错因证据', items: [
+    ['ask','问 36 表示什么','一句话区分漏项和概念混淆。','题意清楚，但只有错误算式','花一轮对话换一条能改变讲法的证据。如果学生已说出理由，跳过重复追问。','学生解释的类别，以及老师当时掌握了什么。'],
+    ['tell','只想核答案','可给解析，标记答案已展示。','学生明确要核对或选择结束探究','优先满足眼前任务。引入答案后，这一次改对的诊断价值下降。','标明看过答案，原错因保留未知。']
+  ]},
+  { stage: '选择干预深度', items: [
+    ['light','说得清原理','让学生自纠，能接手就收手。','能说明 36 是两块梯形的面积','不推整节复习课。撤掉提示，请他补完算式。','无新提示下的自纠与解释。'],
+    ['visual','误把 12 当底','给一张拼图，要求指边。','能定位到具体的几何误解','先做一次与错因对应的图示干预；理解后交还剩余步骤。','是否借助图示才识别出拼图的底。'],
+    ['stop','仍卡住或想暂停','减小任务，一步后仍卡就停。','说不清时先降难度；学生要求暂停则立即停止','示范一小步，再给一次接手机会。继续卡住时可建议稍后或向真人求助。','保留未判定或中断原因，避免永久贴标签。']
+  ]},
+  { stage: '更新下次教学', items: [
+    ['worked','原题订正','注明独立、提示后或看解析。','原题写出 18 平方米','完成作业是当堂收益。是否会迁移，留到新的任务上判断。','原题作答、提示强度、答案是否已展示。'],
+    ['next','次日换图','看无提示首答与选高理由。','原题已有可核实的学习记录','变式加入 5 米斜边干扰，让对话产生可验证的选题决定。','独立通过、再次出错、尚未复测分别记录。']
+  ]}
+];
+function text(tag, content, cls='') {
+  const n=document.createElement(tag); if(cls)n.className=cls; n.textContent=content;return n;
 }
-el('map').addEventListener('click',e=>{const b=e.target.closest('[data-node]');if(b){node=b.dataset.node;mapRender();el('map').querySelector('[data-node="'+node+'"]').focus({preventScroll:true});if(innerWidth<801)el('detail').scrollIntoView({block:'center'});}});
-el('detail').addEventListener('click',e=>{if(e.target.closest('[data-act="back"]'))setView('tutor')});
-function setView(v){view=v;const f=v==='flow';el('flow').hidden=!f;el('tutor').hidden=f;el('flowTab').setAttribute('aria-pressed',String(f));el('tutorTab').setAttribute('aria-pressed',String(!f));el('pageTitle').textContent=f?'错题辅导流程图':'梯形的面积';el('crumb').textContent=f?'产品原型　/　学生端　/　单题辅导':'小学数学　/　五年级　/　图形与几何';el('reset').hidden=f;if(f)mapRender();window.scrollTo(0,0);}
-el('tutorTab').onclick=()=>setView('tutor');el('flowTab').onclick=()=>setView('flow');
-el('reset').onclick=()=>el('resetBox').showModal();el('cancel').onclick=()=>el('resetBox').close();el('confirm').onclick=()=>{el('resetBox').close();s=initial();node='entry';setView('tutor');stage(0);};
-render();if(location.hash==='#flow')setView('flow');
+function line(b, term, content) {
+  const row=text('div','','logrow');row.append(text('b',term),text('span',content));b.append(row);
+}
+function button(label, action, value='') {
+  const b=text('button',label,'soft-btn'); b.dataset[action]=value;return b;
+}
+function showTab(view,scroll=true) {
+  state.view=view;
+  for(const k of ['case','flow','test'])byId(k).hidden=k!==view;
+  document.querySelectorAll('header [data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===view)));
+  if(view==='flow')drawFlow();
+  if(scroll)window.scrollTo(0,0);
+}
+function readHash(){const k=location.hash.slice(1);showTab(['flow','test'].includes(k)?k:'case');}
+function selected(key,value){document.querySelectorAll('[data-'+key+']').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));}
+function clearFollowUp(){state.result='';state.delay='';byId('outcome').replaceChildren();byId('writeback').replaceChildren();byId('revisit').hidden=true;selected('result','');selected('delay','');}
+function currentRoute(){return state.policy==='tell'?direct:learners[state.learner==='blur'?'concept':state.learner];}
+function drawTranscript(){
+  const box=byId('transcript');box.replaceChildren();byId('journey').hidden=true;
+  const blurry=state.learner==='blur'&&!state.verified;
+  byId('heightLabel').textContent=blurry?'? m':'3 m';
+  document.querySelector('.task').textContent=blurry?'题图可见上底 4 米、下底 8 米。垂线旁的数字有涂改，暂时无法辨认。':'一块梯形花圃，上底 4 米、下底 8 米、高 3 米。求花圃的面积。';
+  if(!state.policy){
+    box.append(text('h3',blurry?'当前判断 · 高度待确认':'当前判断 · 错因待定'));
+    box.append(text('p',blurry?'原算式里的 3 来自学生。先检查它与题意是否一致，再判断错在读题还是算式。':'我的首选是问“36 平方米是哪一块的面积？”这句话不会报出 18，却能决定下一步需不需要拼图。'));
+    return;
+  }
+  if(blurry){
+    box.append(text('h3','拦在诊断之前'));
+    line(box,'产品判断','当前连标准答案都无法核实。按“学生算错了”继续讲，可能把识图问题归到学生身上。');
+    line(box,'老师实际回应','“垂线旁的数字我没看清，可以把那一块放大，或者读给我听吗？”');
+    box.append(button('模拟核实：题目写的是 3 米','confirmPhoto'));return;
+  }
+  if(state.policy==='verify'){
+    box.append(text('h3',state.verified?'已核实高度，可以继续':'题图清晰，核对只确认了数字'));
+    line(box,'学生回应','“垂直高度是 3 米。”');
+    line(box,'得到的证据','只是确认了输入。仍不知道 36 指原梯形还是拼合后的图形。');
+    box.append(button('接着问 36 是哪块的面积','continueAsk'));return;
+  }
+  const tell=state.policy==='tell';
+  box.append(text('h3','对话回放'));
+  line(box,'寒雪',tell?'“梯形面积是上下底之和乘高再除以 2。这题是 18 平方米。”':'“你算出的 36 平方米，在图上是哪一块的面积？可以指给我看吗？”');
+  line(box,'学生',tell?'“嗯，我改成 18 了。”':learners[state.learner==='blur'?'concept':state.learner].reply);
+  line(box,'产品判断',tell?'听到的是复述。这一轮完成了订正，但不足以识别最初的错因。':learners[state.learner==='blur'?'concept':state.learner].evidence);
+  const route=currentRoute();
+  byId('joined').hidden=tell||!['concept','blur'].includes(state.learner);
+  byId('routeTitle').textContent=route.title;byId('routeBody').textContent=route.reason;byId('nextLine').textContent=route.next;byId('journey').hidden=false;
+}
+function resultView() {
+  const box=byId('outcome');box.replaceChildren();const r=state.result;
+  const tell=state.policy==='tell', supported=state.learner!=='slip'||tell;
+  if(r==='again'){
+    line(box,'降一级',currentRoute().support);
+    box.append(button('示范后能接手','afterHelp','self'),button('示范后仍接不上','afterHelp','stop'));
+    return;
+  }
+  const stopped=['stop','hardStop'].includes(r);
+  if(stopped){
+    line(box,'结束本轮',r==='stop'?'学生提出暂停，立即收起练习。':'已经缩小任务并示范了一步，仍然卡住。结束追问，把未解决的一步留给稍后的辅导。');
+    line(box,'记录边界','只记本次停在哪里。下次先询问是否愿意继续；本轮不强推变式，不生成已掌握结论。');
+  }else{
+    const status=tell?'看过解析后完成':r==='helped'?'经追加示范完成':supported?'按本轮提示完成':'听过辨别性追问后自行补写';
+    line(box,'当堂记录','18 平方米，'+status+'。');
+    line(box,'停止条件','学生能接着做，立即交还作业时间。把是否掌握留给无提示的新题。');
+    byId('revisit').hidden=false;
+  }
+}
+function delayView(){
+ const box=byId('writeback');box.replaceChildren();
+ const info={
+ pass:['减少一次重复练习','该变式首答 32，能解释 4 米是垂直高。调低这一知识点的近期重复练习优先级，保留本次证据的范围。','“昨天订正了花圃题，今天换图以后，孩子独立选对了高并算出了面积。”'],
+ fail:['把选题改成一道辨别题','先请孩子在新图中指出哪条线垂直于底。如果错在选高，下一题只练辨高；如果指对高，再查减半或运算。','“原题已经订正，换图时还需确认高度选择。下一次先看这一小步。”'],
+ absent:['保持待验证','保留昨天的订正状态。复测缺席无法说明学会或遗忘，也不触发整章补课。','“昨天完成了订正，目前还没有独立复测记录。”']
+ }[state.delay];
+ line(box,'下次怎么教',info[0]+'。'+info[1]);line(box,'家长看到',info[2]);
+}
+function drawFlow(){
+ const grid=byId('flowGrid');grid.replaceChildren();
+ for(const [i,group] of rules.entries()){
+  const col=text('div','','flow-col');const head=text('div','','flow-stage');head.append(text('small','0'+(i+1)),text('b',group.stage));col.append(head);
+  for(const [key,label,sub] of group.items){
+    const b=button(label,'node',key);b.className='node';b.append(text('small',sub));b.setAttribute('aria-pressed',String(key===state.node));col.append(b);
+  }grid.append(col);
+ }
+ const selectedRule=rules.flatMap(g=>g.items).find(a=>a[0]===state.node);
+ const box=byId('nodeDetail');box.replaceChildren(text('h2',selectedRule[1]));
+ for(const [i,label] of ['触发条件','产品取舍','留下的证据'].entries())line(box,label,selectedRule[3+i]);
+ const next={check:['ask','tell'],photo:['check','stop'],ask:['light','visual','stop'],tell:['worked'],light:['worked','visual'],visual:['worked','stop'],stop:['light'],worked:['next'],next:['light','visual']};
+ const links=text('div','','node-links');links.append(text('b',state.node==='stop'?'愿意继续时：':state.node==='next'?'根据新证据再选：':'可能的下一步：'));
+ for(const key of next[state.node]){const r=rules.flatMap(g=>g.items).find(a=>a[0]===key);links.append(button(r[1],'goto',key));}box.append(links);
+}
+byId('learner').addEventListener('change',e=>{
+ state.learner=e.target.value;state.policy='';state.verified=false;clearFollowUp();selected('policy','');drawTranscript();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('tab' in d){if(state.view===d.tab){window.scrollTo(0,0);return}location.hash=d.tab;return}
+ if('node' in d||'goto' in d){state.node=d.node||d.goto;drawFlow();document.querySelector('[data-node="'+state.node+'"]').focus({preventScroll:true});if(innerWidth<760)byId('nodeDetail').scrollIntoView({block:'center'});return}
+ if('policy' in d||'continueAsk' in d){state.policy=d.policy||'ask';clearFollowUp();selected('policy',state.policy);drawTranscript();return}
+ if('confirmPhoto' in d){state.verified=true;state.policy='verify';clearFollowUp();selected('policy','verify');drawTranscript();return}
+ if('result' in d||'afterHelp' in d){
+  clearFollowUp();state.result=d.result||(d.afterHelp==='self'?'helped':'hardStop');
+  selected('result',d.result||'again');resultView();return;
+ }
+ if('delay' in d){state.delay=d.delay;selected('delay',d.delay);delayView();}
+});
+window.addEventListener('hashchange',readHash);
+drawTranscript();readHash();
 </script></body></html>
